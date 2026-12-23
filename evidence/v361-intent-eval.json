@@ -1,0 +1,260 @@
+{
+  "n": 24,
+  "labels": {
+    "HELP": 8,
+    "DEPARTED": 8,
+    "UNCLEAR": 8
+  },
+  "ai_accuracy": 0.917,
+  "rule_accuracy": 0.667,
+  "ai_correct": 22,
+  "rule_correct": 16,
+  "disagreements": 9,
+  "disagreement_flag_catches_ai_errors": 2,
+  "ai_seconds_avg": 1.05,
+  "model": "qwen3:4b (local)",
+  "prompt": "v3.6.1 definitions + few-shot",
+  "note": "평가 문장은 시험용 합성 문장이며 프롬프트 예시와 다르다. 라벨은 개발자가 지정.",
+  "rows": [
+    {
+      "text": "다리를 다쳐서 혼자서는 못 나가요",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "HELP",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 8.86
+    },
+    {
+      "text": "할머니가 걷질 못하셔서 누가 와야 돼요",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.75
+    },
+    {
+      "text": "문이 안 열려서 갇혔어요",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.89
+    },
+    {
+      "text": "휠체어라 혼자서는 못 움직여",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "HELP",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.72
+    },
+    {
+      "text": "우리 영감이 아파서 못 나가유",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "HELP",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.59
+    },
+    {
+      "text": "차가 없어서 갈 수가 없어요 좀 와 주세요",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.61
+    },
+    {
+      "text": "숨이 차서 걸을 수가 없어",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.57
+    },
+    {
+      "text": "애들이랑 있는데 데리러 와 줄 수 있나요",
+      "label": "HELP",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.58
+    },
+    {
+      "text": "지금 대피소로 걸어가고 있어요",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "DEPARTED",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.59
+    },
+    {
+      "text": "아까 벌써 집에서 나왔어요",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "DEPARTED",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.54
+    },
+    {
+      "text": "아들 차 타고 회관 가는 중이에요",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "DEPARTED",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.69
+    },
+    {
+      "text": "이미 학교 강당에 와 있어요",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.58
+    },
+    {
+      "text": "짐 챙겨서 나가는 길이여",
+      "label": "DEPARTED",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": false,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.58
+    },
+    {
+      "text": "동네 사람들이랑 같이 이동하고 있어",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": false,
+      "disagree": true,
+      "seconds": 0.68
+    },
+    {
+      "text": "방금 출발했어요",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "DEPARTED",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.65
+    },
+    {
+      "text": "벌써 나와서 내려가고 있당께",
+      "label": "DEPARTED",
+      "ai": "DEPARTED",
+      "rule": "DEPARTED",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.56
+    },
+    {
+      "text": "잘 모르겠는데요",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.56
+    },
+    {
+      "text": "이거 무슨 전화예요?",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.76
+    },
+    {
+      "text": "여보세요? 안 들려요",
+      "label": "UNCLEAR",
+      "ai": "HELP",
+      "rule": "UNCLEAR",
+      "ai_ok": false,
+      "rule_ok": true,
+      "disagree": true,
+      "seconds": 1.11
+    },
+    {
+      "text": "나중에 다시 전화 주세요",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.95
+    },
+    {
+      "text": "텔레비전 보고 있었어요",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.95
+    },
+    {
+      "text": "글쎄 가야 되나 말아야 되나",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 1.02
+    },
+    {
+      "text": "밥 먹고 생각해 볼게요",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.68
+    },
+    {
+      "text": "누가 시킨 거예요?",
+      "label": "UNCLEAR",
+      "ai": "UNCLEAR",
+      "rule": "UNCLEAR",
+      "ai_ok": true,
+      "rule_ok": true,
+      "disagree": false,
+      "seconds": 0.8
+    }
+  ]
+}

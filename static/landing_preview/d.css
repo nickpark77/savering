@@ -1,0 +1,38 @@
+:root{
+  --navy:#0B2342;
+  --gold:#D9AE57;
+  --text:#F4F1EA;
+  --muted:#A8B4C4;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--navy);color:var(--text);font-family:var(--font);word-break:keep-all;-webkit-text-size-adjust:100%}
+.stage{position:relative;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.rings{position:absolute;left:50%;top:50%;width:0;height:0}
+.rings span{position:absolute;left:0;top:0;width:min(150vmin,1300px);height:min(150vmin,1300px);margin:calc(min(150vmin,1300px)/-2) 0 0 calc(min(150vmin,1300px)/-2);border:1px solid var(--gold);border-radius:50%;opacity:0;transform:scale(.12);animation:ring 12s cubic-bezier(.25,.6,.35,1) infinite}
+.rings span:nth-child(2){animation-delay:3s}
+.rings span:nth-child(3){animation-delay:6s}
+.rings span:nth-child(4){animation-delay:9s}
+@keyframes ring{
+  0%{opacity:0;transform:scale(.12)}
+  14%{opacity:.5}
+  100%{opacity:0;transform:scale(1)}
+}
+.paused .rings span{animation-play-state:paused}
+.center{position:relative;z-index:1;text-align:center;padding:0 16px}
+h1{margin:0;font-size:clamp(56px,8.4vw,116px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+p{margin:clamp(16px,2vw,24px) 0 0;font-size:clamp(15px,1.35vw,19px);color:var(--muted);letter-spacing:-.005em}
+.start{display:inline-flex;align-items:center;justify-content:center;min-width:168px;min-height:52px;margin-top:clamp(40px,5.5vh,64px);padding:0 36px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:16px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .3s,color .3s}
+.start:hover{background:var(--gold);color:var(--navy)}
+.start:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){
+  .rings span{animation:none;opacity:.14;transform:scale(.3)}
+  .rings span:nth-child(2){transform:scale(.5);opacity:.09}
+  .rings span:nth-child(3){transform:scale(.72);opacity:.05}
+  .rings span:nth-child(4){display:none}
+  .start{transition:none}
+}
+@media (max-width:600px){
+  .rings span{width:210vmin;height:210vmin;margin:-105vmin 0 0 -105vmin}
+}

@@ -1,0 +1,22 @@
+{
+  "checks": [
+    "/ opens the configured demo campaign 가람마을 산불 대피 훈련 (40명)",
+    "BC-style shell: navy header, nav 상황판|지도|목록|AI 도우미|연결 설정, pill toggles, mode badges",
+    "tiles equal DB counts {\"all\": 40, \"RESPONDED\": 24, \"UNANSWERED\": 16, \"HELP\": 7, \"ARRIVED\": 1}",
+    "situation report text, legend 응답 ≠ 도착, highlights start with 도움 요청",
+    "전체 기록 toggle shows totals across campaigns (80)",
+    "tile click filters list (도움 요청 7, 도착 확인 1); checkbox filters combine",
+    "list view sortable (aria-sort) and searchable",
+    "map view: real satellite coordinates only (100 FIRMS points), layer toggle, no fake resident locations, zone list tab",
+    "390px mobile: dashboard/map/list without horizontal scroll",
+    "연결 설정 view shows dialing off and the NHN/회선 plan",
+    "inline 조력자 배정 via existing endpoint reflected in list and DB",
+    "inline 도착 확인 (현장 확인자, 근거 필수) reflected: 도착 확인 1→2",
+    "approval gated: operator cannot approve, unapproved dispatch 409, approver approves, then operator may start mock dial",
+    "real dialing disabled: WAITING_SUPPORTED_PROVIDER, live_calls 0",
+    "/workspace (AI 도우미 작업공간) still works; legacy /static/live.html redirects there"
+  ],
+  "js_errors": [],
+  "server": "isolated copy (no production jobs)",
+  "campaign": "cmp_7671e578afec3e7c"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "checks": [
+    "live selection API and download reflect conditional Naver plan; phone remains blocked",
+    "selected plan appears within current workspace and does not enable dispatch",
+    "desktop shows current local AI, selected services and confirmed support separately",
+    "conditions, alternatives and downloaded source-backed decision are accessible",
+    "mobile settings have no horizontal overflow",
+    "same workspace restored; real calls remain zero"
+  ],
+  "js_errors": [],
+  "real_calls": 0
+}

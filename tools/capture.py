@@ -1,0 +1,30 @@
+import json
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+root=Path(__file__).resolve().parents[1]
+b=json.loads((root/"evidence/browser.json").read_text())
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True,executable_path="<WORKSPACE>/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",args=["--no-sandbox"])
+    page=browser.new_page(viewport={"width":1512,"height":1050},device_scale_factor=1)
+    page.goto("http://127.0.0.1:8126",wait_until="networkidle")
+    expect(page.locator("h1")).to_contain_text("한 통의 확인")
+    page.screenshot(path=str(root/"evidence/home-desktop.png"),full_page=True)
+    page.set_viewport_size({"width":390,"height":844})
+    page.screenshot(path=str(root/"evidence/home-mobile.png"),full_page=True)
+    page.set_viewport_size({"width":1512,"height":1050})
+    page.goto(b["url"],wait_until="networkidle")
+    expect(page.locator(".work-heading")).to_contain_text("가람마을")
+    page.screenshot(path=str(root/"evidence/workspace-desktop.png"),full_page=True)
+    page.screenshot(path=str(root/"evidence/workspace-preview.png"))
+    page.get_by_role("tab",name="결과 파일").click()
+    expect(page.get_by_role("link",name="ZIP ↓")).to_be_visible()
+    page.screenshot(path=str(root/"evidence/files-desktop.png"),full_page=True)
+    page.get_by_role("tab",name="미리보기").click()
+    page.set_viewport_size({"width":390,"height":844})
+    page.screenshot(path=str(root/"evidence/workspace-mobile.png"),full_page=True)
+    page.set_viewport_size({"width":1512,"height":1050})
+    page.get_by_role("button",name="운영 점검",exact=True).click()
+    expect(page.locator("h1")).to_contain_text("지금 가능한 일")
+    page.screenshot(path=str(root/"evidence/readiness-desktop.png"),full_page=True)
+    browser.close()
+print("Final screenshots captured.")

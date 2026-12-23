@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "AI 도우미 card on 상황판 with label 'AI 초안·추천 — 담당자 확인 필요'",
+    "AI 상황 브리핑 numbers match tiles/DB (대상 40, 도움 요청 7) · AI",
+    "확인 우선순위 추천 shows rule factors/points and per-person reason; no auto-assign · AI",
+    "안내 문안 초안 (전화+문자) shown as draft, never auto-applied · AI",
+    "응답 의도 분류(시험용 입력) shows AI and keyword-rule result; text not stored",
+    "no state change: campaigns/participants/jobs/events/agent_jobs/live_calls unchanged; only assistant_runs log (4)",
+    "조력자 역할에서는 AI 도우미 비활성",
+    "390px mobile: AI card readable without horizontal scroll; results persist after reload"
+  ],
+  "js_errors": [],
+  "latency_seconds_ui": {
+    "briefing": 6.9,
+    "briefing_source": "AI",
+    "priority": 8.4,
+    "priority_source": "AI",
+    "draft": 4.4,
+    "draft_source": "AI",
+    "intent": 2.7
+  },
+  "server": "isolated copy (no production jobs)"
+}

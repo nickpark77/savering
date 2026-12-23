@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 · 산불 대피 상황판</title>
+<link rel="stylesheet" href="h2.css">
+<script src="h2.js"></script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap band__in">
+    <a class="brand" href="g.html">
+      <svg class="brand__mark" viewBox="0 0 28 24" aria-hidden="true"><path d="M5 22V11L14 4l9 7v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="11" y="12" width="6" height="5" rx="1" fill="#e2a72e"/></svg>
+      <span class="brand__name">세이브링</span>
+      <span class="brand__sub">AI 기반 산불 고령 주민 대피 확인 서비스</span>
+    </a>
+    <label class="role">시연 역할
+      <select><option>운영 담당자</option><option>승인 책임자</option><option>현장 확인자</option><option>조력자 01</option></select>
+    </label>
+  </div>
+</header>
+<svg class="ridge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="ridge__line" pathLength="1" d="M0 30 C160 28 260 18 400 20 S600 30 720 26 S840 12 880 12 S1000 22 1110 24 S1320 18 1440 20"/>
+</svg>
+
+<nav class="tabs" aria-label="주 메뉴">
+  <div class="wrap tabs__in" role="tablist">
+    <a href="#dashboard" data-tab="dashboard" role="tab">상황판</a>
+    <a href="#map" data-tab="map" role="tab">지도</a>
+    <a href="#list" data-tab="list" role="tab">목록</a>
+    <a href="#ai" data-tab="ai" role="tab">AI 도우미</a>
+    <a href="#settings" data-tab="settings" role="tab">연결 설정</a>
+    <span class="tabs__bar" aria-hidden="true"></span>
+  </div>
+</nav>
+
+<main class="wrap main">
+  <div class="head">
+    <div class="head__left">
+      <h1 class="head__title" data-title>산불 대피 상황판</h1>
+      <div class="seg" role="group" aria-label="보기 범위">
+        <button type="button" aria-pressed="true">현재 캠페인</button>
+        <button type="button" aria-pressed="false">전체 기록</button>
+      </div>
+    </div>
+    <div class="head__right">
+      <label class="camp">캠페인
+        <select>
+          <option>가람마을 산불 대피 훈련 · 발신 차수 완료 · 40명</option>
+          <option>가람마을 합성 주민 40명 후속 확인 · 발신 차수 완료 · 40명</option>
+          <option>본인 번호 AI 전화 시험 · 승인 대기 · 0명</option>
+        </select>
+      </label>
+      <button type="button" class="btn btn--quiet">＋ 새 훈련</button>
+    </div>
+  </div>
+
+  <div class="status">
+    <ul class="chips" aria-label="운영 상태">
+      <li class="chip chip--navy">합성 훈련</li>
+      <li class="chip chip--off">실제 발신 꺼짐</li>
+      <li class="chip chip--done">발신 차수 완료</li>
+    </ul>
+    <div class="status__act">
+      <button type="button" class="btn btn--line">미응답 재확인</button>
+      <button type="button" class="btn btn--stop">전체 중지</button>
+    </div>
+  </div>
+  <p class="note">실제 전화는 걸리지 않습니다. 모의 발신만 동작합니다.</p>
+
+  <div class="views">
+  <!-- 상황판 -->
+  <section class="view" id="v-dashboard" data-view="dashboard" aria-label="상황판">
+    <div class="kpis">
+      <div class="kpi rise"><span class="kpi__label">대상</span><strong class="kpi__num" data-count="40">40</strong><span class="kpi__sub">발신 대기 0명 · 합성 주민</span></div>
+      <div class="kpi rise"><span class="kpi__label">응답(대피 시작)</span><strong class="kpi__num" data-count="24">24</strong><span class="kpi__sub">대피 시작 13명 · 도착 아님</span></div>
+      <div class="kpi kpi--amber rise"><span class="kpi__label">미응답</span><strong class="kpi__num" data-count="16">16</strong><span class="kpi__sub">미응답·연결 실패</span></div>
+      <div class="kpi kpi--red rise"><span class="kpi__label">도움 요청 · 긴급</span><strong class="kpi__num" data-count="7">7</strong><span class="kpi__sub">배정 필요 6명</span></div>
+      <div class="kpi kpi--green rise"><span class="kpi__label">도착 확인</span><strong class="kpi__num" data-count="1">1</strong><span class="kpi__sub">현장 확인자가 근거로 확인</span></div>
+    </div>
+
+    <p class="principle rise"><span class="principle__eq">전화 응답 <b>≠</b> 도착</span><span class="principle__txt">전화 응답은 대피를 ‘시작’했다는 신호입니다. 도착은 현장 확인자가 근거를 남겨야 확인됩니다.</span></p>
+
+    <div class="cols">
+      <article class="panel rise">
+        <header class="panel__head"><h2>상황 요약</h2><span class="meta">5시간 전 갱신 · 10. 17. 19:45</span></header>
+        <ul class="summary">
+          <li>1차 발신을 마쳤습니다. 발신 종료는 주민 전원의 도착을 뜻하지 않습니다.</li>
+          <li><b class="t-red">도움 요청 7명</b> 중 1명은 조력자 배정 중이고, 6명은 배정이 필요합니다.</li>
+          <li><b class="t-amber">미응답·연결 실패 16명</b> — 재확인 가능 16명(1인당 총 2회), 이미 2회 시도 0명은 현장 확인으로 넘깁니다.</li>
+          <li><b class="t-green">도착 확인 1명</b> / 대피 시작 응답 13명. 전화 응답은 도착이 아닙니다.</li>
+        </ul>
+        <p class="sat">위성 참고(발신 근거 아님) · FIRMS 남한 열점 16건 · 천리안2A 탐지 1건 · 산불위험도 남한 p90 87</p>
+      </article>
+
+      <article class="panel rise">
+        <header class="panel__head"><h2>긴급 확인 대상</h2><span class="meta">26명 중 6명 · <a href="#list" data-goto="list">전체는 목록에서</a></span></header>
+        <ol class="urgent" data-urgent></ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- 지도 -->
+  <section class="view" id="v-map" data-view="map" aria-label="지도" hidden>
+    <div class="cols cols--map">
+      <article class="panel rise">
+        <header class="panel__head"><h2>위성 참고 층</h2><span class="meta">참고용 · 발신 근거 아님</span></header>
+        <dl class="facts">
+          <div><dt>NASA FIRMS 열점</dt><dd>16건</dd></div>
+          <div><dt>천리안2A 탐지</dt><dd>1건</dd></div>
+        </dl>
+        <h3 class="sub-h">산불위험도 상위 권역 <span>(상대값 p90)</span></h3>
+        <ol class="bars">
+          <li><span>제주</span><i data-w="92.3"></i><b>92.3</b></li>
+          <li><span>경북</span><i data-w="90"></i><b>90</b></li>
+          <li><span>전북</span><i data-w="89"></i><b>89</b></li>
+          <li><span>대전</span><i data-w="89"></i><b>89</b></li>
+          <li><span>전남</span><i data-w="88"></i><b>88</b></li>
+        </ol>
+      </article>
+      <article class="panel rise">
+        <header class="panel__head"><h2>주민·권역 위치</h2><span class="meta">기본 지도 없음 · 위경도 격자</span></header>
+        <div class="mapbox">
+          <svg viewBox="0 0 600 400" aria-hidden="true" focusable="false" class="grid">
+            <g class="grid__lines"><path d="M0 80H600M0 160H600M0 240H600M0 320H600M100 0V400M200 0V400M300 0V400M400 0V400M500 0V400"/></g>
+          </svg>
+          <p class="mapbox__msg">이 훈련의 주민과 권역에는 좌표가 없어 지도에 표시하지 않습니다.<br><a href="#list" data-goto="list">목록에서 권역별 현황 보기</a></p>
+        </div>
+        <p class="sat">위성 탐지 위치는 실제 좌표이며 오탐·지연이 있습니다. 자료 없음 ≠ 안전.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 목록 -->
+  <section class="view" id="v-list" data-view="list" aria-label="주민 목록" hidden>
+    <div class="filters rise" role="group" aria-label="상태 필터">
+      <button type="button" data-filter="all" aria-pressed="true">전체 <b>40</b></button>
+      <button type="button" data-filter="help" aria-pressed="false">도움 요청 <b>7</b></button>
+      <button type="button" data-filter="miss" aria-pressed="false">미응답 <b>16</b></button>
+      <button type="button" data-filter="ans" aria-pressed="false">응답 <b>24</b></button>
+      <button type="button" data-filter="arr" aria-pressed="false">도착 확인 <b>1</b></button>
+      <button type="button" data-filter="wait" aria-pressed="false">발신 전·대기 <b>0</b></button>
+    </div>
+    <div class="panel panel--flush rise">
+      <table class="table">
+        <thead><tr><th>우선순위</th><th>주민</th><th>연락</th><th>대피</th><th>지원</th><th>최근 기록</th><th><span class="sr">조치</span></th></tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+      <p class="table__foot" data-rows-foot></p>
+    </div>
+  </section>
+
+  <!-- AI 도우미 -->
+  <section class="view" id="v-ai" data-view="ai" aria-label="AI 도우미" hidden>
+    <p class="ai-note rise">AI 초안·추천 — 담당자 확인 필요 · 로컬 AI가 이 캠페인의 DB 값만으로 작성합니다. 발신·승인·배정은 하지 않습니다.</p>
+    <div class="ai-acts rise">
+      <button type="button" class="btn btn--line" aria-pressed="true">AI 상황 브리핑</button>
+      <button type="button" class="btn btn--line" aria-pressed="false">안내 문안 초안</button>
+      <button type="button" class="btn btn--line" aria-pressed="false">확인 우선순위 추천</button>
+    </div>
+    <div class="cols">
+      <article class="panel rise">
+        <header class="panel__head"><h2>AI 상황 브리핑</h2><span class="meta">규칙 기반 결과 · 10. 17. 19:46</span></header>
+        <ul class="summary">
+          <li>대상 40명 중 전화 응답 24명, 미응답·연결 실패 16명, 도착 확인 1명입니다.</li>
+          <li>도움 요청 7명 중 6명은 아직 조력자 배정이 필요해 가장 먼저 처리해야 합니다.</li>
+          <li>미응답·연결 실패 주민 중 재확인 가능 16명(1인당 총 2회), 이미 2회 시도한 0명은 현장 확인으로 넘깁니다.</li>
+          <li>전화 응답은 도착이 아니므로 도착은 현장 확인자가 근거를 남겨야 확정됩니다.</li>
+        </ul>
+      </article>
+      <article class="panel rise">
+        <header class="panel__head"><h2>전화 안내문 · 초안</h2><span class="meta">자동으로 쓰이지 않음</span></header>
+        <p class="script">[모의 훈련] 훈련 가람마을 주민께 세이브링 산불 대피 확인 전화를 드립니다. 주민 한 분 한 분의 대피 여부를 확인하고 있습니다. 가람마을 훈련 대피소로 대피를 시작하셨다면 1번을 눌러 주세요. 걷기 어렵거나 도움이 필요하시면 2번을 눌러 주세요. 실제 재난 지시가 아닌 훈련입니다.</p>
+        <p class="sat">쓰려면 승인 전 운영 담당자가 안내문을 수정하고 승인 책임자가 승인합니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 연결 설정 -->
+  <section class="view" id="v-settings" data-view="settings" aria-label="연결 설정" hidden>
+    <div class="cols">
+      <article class="panel rise">
+        <header class="panel__head"><h2>발신 조건</h2></header>
+        <p class="off"><span class="off__dot" aria-hidden="true"></span>실제 발신 <b>꺼짐</b></p>
+        <p class="off__why">시험 모드 판정(⑦) 전에는 열지 않습니다.</p>
+        <dl class="kv">
+          <div><dt>현재 계획</dt><dd>NHN Cloud 기반 · 전화 회선 미정</dd></div>
+          <div><dt>CSP</dt><dd>NHN Cloud 신청 접수 · 승인 대기</dd></div>
+          <div><dt>전화 회선</dt><dd>1순위 기관 전화망(ARS·SIP) · 2순위 통신사·음성발신 사업자</dd></div>
+          <div><dt>안내·응답</dt><dd>NHN TTS 안내 · STT 보조(버튼 응답이 기준)</dd></div>
+          <div><dt>문자 대체</dt><dd>NHN Notification SMS · 미구현</dd></div>
+        </dl>
+      </article>
+      <article class="panel rise">
+        <header class="panel__head"><h2>확인할 조건 7개</h2><span class="meta">11월 후보 결정 → 12월 초 ⑦ 판정</span></header>
+        <ol class="conds">
+          <li><b>①</b> 대회 CSP 계정 — NHN Cloud 승인</li>
+          <li><b>②</b> 상품 한도 — TTS·STT·문자 지원·한도</li>
+          <li><b>③</b> 회선 지원 범위 — 최소 채널·대회 지원 여부</li>
+          <li><b>④</b> 번호·회선·요금 — 기관 명의 발신번호·통화료·수신거부</li>
+          <li><b>⑤</b> API 규격 — 발신·중지·상태·응답 API</li>
+          <li><b>⑥</b> 녹취·개인정보 — 녹취 비활성화 또는 승인된 보관·삭제</li>
+          <li><b>⑦</b> 실통화·재난 용도 — 본인 번호 시험 모드 실통화 결과</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="wrap foot">세이브링 · 합성 훈련 자료로 운영 · 실제 전화 발신 없음</footer>
+</body>
+</html>

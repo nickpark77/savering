@@ -1,0 +1,21 @@
+{
+  "v37-home-desktop.png": {
+    "title": "세이브링 · 산불 대피 상황판",
+    "has_new": true,
+    "has_old": false,
+    "hscroll": false
+  },
+  "v37-workspace-desktop.png": {
+    "title": "세이브링 · AI 작업공간",
+    "has_new": true,
+    "has_old": false,
+    "hscroll": false
+  },
+  "v37-home-mobile.png": {
+    "title": "세이브링 · 산불 대피 상황판",
+    "has_new": true,
+    "has_old": false,
+    "hscroll": false
+  },
+  "page_errors": []
+}

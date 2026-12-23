@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-10-11T19:27:33.201716+00:00",
+  "version": "3.0.0",
+  "restart_preserves_request_attachment_ai": true,
+  "service_running": true,
+  "supervisor_running": true,
+  "worker_error": null,
+  "supervisor_error": null,
+  "phone_state": "WAITING_CONFIGURATION",
+  "real_calls": 0,
+  "private_calls_require_auth": true,
+  "https_callback_reachable": true,
+  "unsigned_callback_rejected": true,
+  "database_integrity": "ok",
+  "actual_ai": {
+    "id": "ai_50724a3070eecce58b977115",
+    "status": "COMPLETE",
+    "model": "qwen3:4b",
+    "duration": 96.19,
+    "tokens": 172
+  },
+  "reference_css_sha256": "249f10fc708d41ce015bc2645dc646a2bef8ac13e0f8e4e7350dbeef5db3967b"
+}

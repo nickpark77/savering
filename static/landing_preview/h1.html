@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 · 산불 대피 상황판</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="h1.css">
+<script src="h1.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="word" href="g.html">세이브링</a>
+    <nav class="tabs" aria-label="주 메뉴" role="tablist">
+      <button type="button" role="tab" class="tab" data-tab="dashboard" aria-selected="true">상황판</button>
+      <button type="button" role="tab" class="tab" data-tab="map" aria-selected="false">지도</button>
+      <button type="button" role="tab" class="tab" data-tab="list" aria-selected="false">목록</button>
+      <button type="button" role="tab" class="tab" data-tab="ai" aria-selected="false">AI 도우미</button>
+      <button type="button" role="tab" class="tab" data-tab="settings" aria-selected="false">연결 설정</button>
+      <span class="tab-ink" aria-hidden="true"></span>
+    </nav>
+    <label class="role">시연 역할
+      <select><option>운영 담당자</option><option>승인 책임자</option><option>현장 확인자</option><option>조력자 01</option></select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head reveal">
+    <div class="head-left">
+      <div class="scope">
+        <select class="campaign" aria-label="캠페인">
+          <option>가람마을 산불 대피 훈련 · 발신 차수 완료 · 40명</option>
+          <option>가람마을 합성 주민 40명 미응답·도움 요청 확인 · 발신 차수 완료 · 40명</option>
+          <option>본인 번호 도움 요청 응답 AI 전화 시험 · 승인 대기 · 0명</option>
+        </select>
+        <span class="seg" role="group" aria-label="보기 범위"><button type="button" aria-pressed="true">현재 캠페인</button><button type="button" aria-pressed="false">전체 기록</button></span>
+        <button type="button" class="textbtn" data-mock>＋ 새 훈련</button>
+      </div>
+      <h1>산불 대피 상황판</h1>
+      <ul class="chips" aria-label="운영 상태">
+        <li class="chip chip-gold">합성 훈련</li>
+        <li class="chip">실제 발신 꺼짐</li>
+        <li class="chip">발신 차수 완료</li>
+      </ul>
+    </div>
+    <div class="head-right">
+      <button type="button" class="btn btn-gold" data-mock>미응답 재확인</button>
+      <button type="button" class="btn btn-stop" data-mock>전체 중지</button>
+      <p class="mute-note">실제 전화는 걸리지 않습니다. 모의 발신만 동작합니다.</p>
+    </div>
+  </section>
+
+  <div class="panel-view" data-view="dashboard">
+    <section class="stats reveal" aria-label="현황 숫자">
+      <div class="stat"><span class="k">대상</span><b class="n" data-count="40">40</b><span class="s">발신 대기 0명 · 합성 주민</span></div>
+      <div class="stat"><span class="k">응답(대피 시작)</span><b class="n" data-count="24">24</b><span class="s">대피 시작 13명 · 도착 아님</span></div>
+      <div class="stat"><span class="k">미응답</span><b class="n" data-count="16">16</b><span class="s">미응답·연결 실패</span></div>
+      <div class="stat stat-help"><span class="k">도움 요청 · 긴급</span><b class="n" data-count="7">7</b><span class="s">배정 필요 6명</span></div>
+      <div class="stat stat-done"><span class="k">도착 확인</span><b class="n" data-count="1">1</b><span class="s">현장 확인자가 근거로 확인</span></div>
+    </section>
+
+    <div class="grid2">
+      <section class="village reveal" aria-labelledby="v-title">
+        <div class="sec-head"><h2 id="v-title">주민 40명</h2><span class="sec-sub">창의 불빛이 확인 상태입니다</span></div>
+        <div class="houses" id="houses" role="img" aria-label="주민 40명: 대피 시작 응답 13명, 그 밖의 응답 3명, 도움 요청 7명, 미응답·연결 실패 16명, 도착 확인 1명"></div>
+        <svg class="ridge" viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 30 C90 26 150 12 240 16 S380 34 470 24 S600 6 680 12 S760 22 800 18"/></svg>
+        <ul class="legend">
+          <li><i class="lg lg-go"></i>대피 시작 응답 <b>13</b></li>
+          <li><i class="lg lg-etc"></i>그 밖의 응답 <b>3</b></li>
+          <li><i class="lg lg-help"></i>도움 요청 <b>7</b></li>
+          <li><i class="lg lg-none"></i>미응답·연결 실패 <b>16</b></li>
+          <li><i class="lg lg-done"></i>도착 확인 <b>1</b></li>
+        </ul>
+      </section>
+
+      <section class="summary reveal" aria-labelledby="s-title">
+        <div class="sec-head"><h2 id="s-title">상황 요약</h2><span class="sec-sub">10. 17. 19:45 갱신</span></div>
+        <ol class="lines">
+          <li>1차 발신을 마쳤습니다. 발신 종료는 주민 전원의 도착을 뜻하지 않습니다.</li>
+          <li><em class="hl-help">도움 요청 7명</em> 중 1명은 조력자 배정 중이고, 6명은 배정이 필요합니다.</li>
+          <li>미응답·연결 실패 16명 — 재확인 가능 16명(1인당 총 2회), 이미 2회 시도 0명은 현장 확인으로 넘깁니다.</li>
+          <li>도착 확인 1명 / 대피 시작 응답 13명. 전화 응답은 도착이 아닙니다.</li>
+        </ol>
+        <p class="sat">위성 참고(참고용·발신 근거 아님) — NASA FIRMS 남한 열점 16건(최신 10. 17. 14:12), 천리안2A 탐지 1건, 산불위험도 남한 p90 87(상대값)</p>
+        <div class="neq">
+          <p class="neq-big"><span>전화 응답</span><span class="neq-sign">≠</span><span>도착</span></p>
+          <p class="neq-txt">전화 응답은 대피를 ‘시작’했다는 신호일 뿐입니다. 도착은 현장 확인자가 근거를 남겨야 확인됩니다.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="urgent reveal" aria-labelledby="u-title">
+      <div class="sec-head"><h2 id="u-title">긴급 확인 대상</h2><span class="sec-sub">도움 요청·미응답 주민부터 · 26명 중 일부 — 전체는 목록에서</span></div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+
+  <div class="panel-view" data-view="other" hidden>
+    <section class="empty">
+      <p class="empty-k" id="other-title">지도</p>
+      <p class="empty-t">이 시안은 상황판 화면만 담았습니다. 다른 탭은 같은 톤으로 이어서 정리합니다.</p>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" hidden>정적 시안입니다 — 실제 동작은 하지 않습니다.</div>
+</body>
+</html>

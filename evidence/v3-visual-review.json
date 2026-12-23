@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "reference": "aitop100 Genspark UI 4.1 user-confirmed",
+  "checked_at": "2026-10-11T19:20:43.373039+00:00",
+  "method": "Playwright rendered actual server pages; images inspected visually in Codex",
+  "desktop": [
+    "v3-home.png",
+    "v3-result.png",
+    "v3-settings.png",
+    "v3-sources.png",
+    "v3-readiness.png",
+    "v3-training-workspace-desktop.png"
+  ],
+  "mobile": [
+    "v3-mobile-home.png",
+    "v3-mobile-result.png",
+    "v3-mobile-progress.png"
+  ],
+  "findings_fixed": [
+    "request-first layout, three-pane result space",
+    "icon accessibility names",
+    "training participant update retained workspace metadata",
+    "source/readiness navigation and reload retain task"
+  ],
+  "phone_ui_states": "isolated browser fixtures; not a real call",
+  "real_phone_calls_verified": false
+}

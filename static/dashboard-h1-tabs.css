@@ -1,0 +1,117 @@
+/* 세이브링 상황판 H1 — 지도·목록·AI 도우미·연결 설정 탭 덮어쓰기
+   구조(마크업·JS)는 그대로 두고 색·타이포·여백·선만 H1 체계로 바꾼다.
+   dashboard.css 다음에 연결한다. 변수는 --t- 접두사로 분리. */
+:root{
+  --t-bg:#060d1a;
+  --t-surface:#0a1526;
+  --t-surface-2:#0d1a2e;
+  --t-line:#1a273b;
+  --t-line-2:#26354d;
+  --t-ink:#f3f1ec;
+  --t-ink-2:#d6dbe3;
+  --t-muted:#aab4c3;
+  --t-dim:#7d8aa0;
+  --t-gold:#e2a72e;
+  --t-glow:#f3b847;
+  --t-coral:#ef7a5f;
+  --t-green:#7fcf9c;
+  --t-blue:#8fb3e6;
+}
+
+/* 페이드 없음: #view가 자동 갱신·검색·폴링마다 다시 그려지므로 첫 진입 모션은 dashboard.js가 맡는다 */
+
+/* ---------- 지도 ---------- */
+.map-wrap{background:var(--t-surface);border:1px solid var(--t-line);border-radius:3px;color:var(--t-ink-2)}
+.map-side{background:var(--t-bg);border-right:1px solid var(--t-line)}
+.side-tabs{border-bottom:1px solid var(--t-line)}
+.side-tabs button{color:var(--t-dim);font-weight:500;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.side-tabs button:hover{color:var(--t-ink-2)}
+.side-tabs button[aria-selected=true]{color:var(--t-ink);border-bottom-color:var(--t-gold)}
+.map-side h3{color:var(--t-ink);font-weight:700;letter-spacing:-.01em}
+.map-side .lg,.map-side .zone-row{background:var(--t-surface);border:1px solid var(--t-line);border-radius:2px;color:var(--t-ink-2)}
+.map-side .zone-row b{color:var(--t-ink)}
+.map-main{background:var(--t-surface)}
+.layer-pills button{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-muted);transition:color .2s,border-color .2s}
+.layer-pills button:hover{color:var(--t-ink)}
+.layer-pills button[aria-pressed=true]{border:1px solid var(--t-gold);background:transparent;color:var(--t-glow)}
+.map-note{color:var(--t-dim)}
+svg.coord{background:var(--t-bg);border:1px solid var(--t-line);border-radius:2px}
+svg.coord text{fill:var(--t-muted)}
+svg.coord [stroke="#dde3ea"]{stroke:#1d2a40}
+svg.coord [fill="#3f4852"],svg.coord [fill="#6b7580"],svg.coord [fill="#7d8792"]{fill:#8d99ad}
+
+/* ---------- 목록 ---------- */
+.list-tools{color:var(--t-ink-2)}
+.list-tools .search{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-ink);padding:10px 14px}
+.list-tools .search::placeholder{color:var(--t-dim)}
+.list-tools .search:focus{outline:none;border-color:var(--t-gold)}
+.checks label{color:var(--t-ink-2);font-weight:500}
+.checks input{accent-color:var(--t-gold)}
+.dot{border:0;width:10px;height:10px;border-radius:1px}
+.dot.HELP{background:var(--t-coral)}
+.dot.UNANSWERED{background:transparent;border:1px dashed #6a7a94}
+.dot.RESPONDED{background:var(--t-glow)}
+.dot.ARRIVED{background:var(--t-ink)}
+.dot.OTHER{background:rgba(243,184,71,.42)}
+.results{color:var(--t-muted);font-size:15px}
+.results span{color:var(--t-ink);font-weight:600}
+table.res{color:var(--t-ink-2);font-size:14.5px}
+table.res th{color:var(--t-muted);font-weight:500;font-size:13px;border-bottom:1px solid var(--t-line-2)}
+table.res th button{color:var(--t-muted);font-weight:500}
+table.res th button:hover{color:var(--t-ink)}
+table.res td{border-bottom:1px solid var(--t-line)}
+table.res tbody tr:nth-child(odd){background:transparent}
+table.res tbody tr{transition:background-color .15s}
+table.res tbody tr:hover{background:var(--t-surface)}
+table.res td b{color:var(--t-ink)}
+table.res td small{color:var(--t-dim)}
+table.res a{color:var(--t-glow)}
+table.res .prio{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-muted);font-weight:600;font-size:12px}
+table.res .prio.OUTAGE,table.res .prio.HELP,table.res .prio.CONFLICT{color:var(--t-coral);border-color:rgba(239,122,95,.55)}
+table.res .prio.UNANSWERED,table.res .prio.IDENTITY{color:var(--t-ink-2);border-style:dashed;border-color:#5a6a84}
+table.res .prio.ARRIVED{color:var(--t-ink);border-color:rgba(243,241,236,.5)}
+table.res .prio.SUPPORTING,table.res .prio.DEPARTED,table.res .prio.RESPONDED{color:var(--t-glow);border-color:rgba(226,167,46,.5)}
+table.res .row-btns button{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-ink-2);font-weight:500;transition:border-color .2s,color .2s}
+table.res .row-btns button:hover{border-color:var(--t-gold);color:var(--t-glow)}
+table.res .row-btns button:disabled{border-color:var(--t-line);color:#4f5b6e}
+@media (max-width:760px){
+  table.res tr{border-bottom:1px solid var(--t-line)}
+  table.res td{border-bottom:0}
+  table.res td[data-label]:before{color:var(--t-dim)}
+}
+
+/* ---------- 연결 설정 ---------- */
+.card.settings{background:transparent;border:0;border-top:1px solid var(--t-line);border-radius:0;padding:28px 0 0;color:var(--t-ink-2)}
+.settings h2{color:var(--t-ink);font-size:22px;letter-spacing:-.02em}
+.settings h3{color:var(--t-ink);font-size:16px;margin-top:28px;padding-top:20px;border-top:1px solid var(--t-line)}
+.settings p,.settings li{color:var(--t-ink-2);line-height:1.7}
+.settings a{color:var(--t-glow)}
+.settings .kv{border-top:1px solid var(--t-line);padding-top:4px}
+.settings .kv dt{color:var(--t-dim);padding:8px 0;border-bottom:1px solid var(--t-line)}
+.settings .kv dd{color:var(--t-ink-2);padding:8px 0;border-bottom:1px solid var(--t-line)}
+.settings .kv b{color:var(--t-ink)}
+.settings input,.settings select{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-ink);padding:8px 10px}
+
+/* ---------- AI 도우미 ---------- */
+.ai-card{background:var(--t-surface);border:1px solid var(--t-line);border-radius:3px;color:var(--t-ink-2)}
+.ai-head h2{color:var(--t-ink);letter-spacing:-.02em}
+.ai-label{background:transparent;border:1px solid rgba(226,167,46,.55);border-radius:2px;color:var(--t-glow);font-weight:600;font-size:12.5px}
+.ai-note,.ai-meta{color:var(--t-dim)}
+.ai-meta.running{color:var(--t-glow)}
+.ai-head .ws-link{color:var(--t-glow)}
+.ai-actions .btn,.ai-actions .btn.outline{min-height:44px;background:transparent;border:1px solid var(--t-gold);border-radius:2px;color:var(--t-glow);font-size:15px;font-weight:600;letter-spacing:.02em;transition:background-color .2s,color .2s}
+.ai-actions .btn:hover{background:var(--t-gold);color:var(--t-bg)}
+.ai-actions .btn:disabled{background:transparent;border-color:var(--t-line-2);color:#4f5b6e}
+.ai-out,.ai-intent{background:var(--t-bg);border:1px solid var(--t-line);border-radius:2px;color:var(--t-ink-2)}
+.ai-out h3{color:var(--t-ink)}
+.ai-out h4{color:var(--t-muted)}
+.ai-out .draft{color:var(--t-ink-2)}
+.ai-out .src{color:var(--t-dim)}
+.ai-list li{color:var(--t-ink-2)}
+.prio-list .score{color:var(--t-dim)}
+.slots summary,.ai-intent summary{color:var(--t-muted)}
+.slots .kv dt{color:var(--t-dim)}
+.slots .kv dd{color:var(--t-ink-2)}
+.ai-row input{background:transparent;border:1px solid var(--t-line-2);border-radius:2px;color:var(--t-ink)}
+.ai-row input:focus{outline:none;border-color:var(--t-gold)}
+.ai-row button{background:transparent;border:1px solid var(--t-gold);border-radius:2px;color:var(--t-glow);padding:8px 14px;cursor:pointer}

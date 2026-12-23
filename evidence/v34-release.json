@@ -1,0 +1,143 @@
+{
+  "version": "3.4.0",
+  "updated_at": "2026-10-15T19:10:08.493921+00:00",
+  "summary": "천리안2A 산불위험도(obs=fr) 「산불위험도(참고)」 추가 — 상대값·등급 기준 미정·발신 근거 아님. 서버 99개, 위성 화면 8개 통과.",
+  "mode": "unified_workspace_with_real_local_ai_and_credential_gated_phone",
+  "production_ready": false,
+  "ui_reference": "사용자 확정 aitop100 Genspark UI 4.1",
+  "reference_css_sha256": "249f10fc708d41ce015bc2645dc646a2bef8ac13e0f8e4e7350dbeef5db3967b",
+  "ui_verified": true,
+  "llm_agent_enabled": true,
+  "llm_model": "qwen3:4b",
+  "supervisor_enabled": true,
+  "real_phone_calls_verified": false,
+  "phone_status": "WAITING_SUPPORTED_PROVIDER",
+  "test_recipient_registered": true,
+  "test_recipient_mask": "010-****-7298",
+  "https_callback_verified": true,
+  "tests": {
+    "workflow": 30,
+    "integration": 21,
+    "workspace": 9,
+    "provider_selection": 6,
+    "satellite": 33,
+    "server_total": 99,
+    "browser_satellite": 8,
+    "browser_regression_note": "위성 화면 검사만 재실행(운영 DB 훈련 작업 생성 방지). 전체 화면 회귀는 v3.3 결과(evidence/v33-browser.json) 참조."
+  },
+  "actual_ai_case_id": "cmp_8fcef884f7dda358",
+  "synthetic_training_case_id": "cmp_83d9e29c3a748d02",
+  "limits": {
+    "test_calls_per_day": 2,
+    "seconds_per_call": 90,
+    "supervisor_inferences_per_day": 24,
+    "request_and_attachment_utf8_bytes": 5000
+  },
+  "blocking_conditions": [
+    "대표 계정 승인·현재 발급 CSP 확인",
+    "CLOVA 상품별 지원·리전·한도",
+    "WizCampaign·구축·최소 3채널 지원",
+    "기관 발신번호·국내 회선·통화료",
+    "발신·중지·상태·응답 API 규격",
+    "녹취 비활성화 또는 승인된 보관·삭제",
+    "재난 용도·증설·성능·실통화 검증",
+    "선정 어댑터 구현·실통화 검증"
+  ],
+  "evidence": [
+    "v34-tests.xml",
+    "v34-satellite-ui.json",
+    "v34-live-verification.json",
+    "v34-satellite-desktop.png",
+    "v34-satellite-mobile.png",
+    "v34-satellite-empty-fixture.png",
+    "v34-db-cleanup.json"
+  ],
+  "previous_version_tests": {
+    "workflow": 30,
+    "integration": 19,
+    "workspace": 9,
+    "browser_workspace": 13,
+    "browser_training": 19,
+    "browser_navigation": 4,
+    "phone_ui_fixtures": 3
+  },
+  "selected_phone_provider": "NAVER_AICALL_WIZCAMPAIGN (조건부 계획)",
+  "selection_basis": "Naver Cloud 우선 선정 · 지원 승인·연동 규격 확인 대기",
+  "supported_phone_adapter_implemented": false,
+  "legacy_adapter": "Twilio: 기술 검증 전용, 현재 미선택",
+  "selected_ai_provider": "CLOVA_STUDIO (조건부 계획)",
+  "active_phone_provider": null,
+  "cloud_ai_connected": false,
+  "cloud_ai_adapter_implemented": false,
+  "real_call_count": 0,
+  "decision_id": "evac-provider-20261012",
+  "previous_release_tests": {
+    "workflow": 30,
+    "integration": 21,
+    "workspace": 9,
+    "provider_selection": 6,
+    "satellite": 24,
+    "server_total": 90,
+    "browser_satellite": 8,
+    "browser_regression_note": "v3.3.1에서는 위성 화면 검사만 재실행(운영 DB 훈련 작업 생성 방지). 전체 화면 회귀는 v3.3 결과(evidence/v33-browser.json) 참조."
+  },
+  "new_provider_prompt_verified": "단위 테스트로 신규 총괄 입력 확인; 기존 실제 로컬 AI 결과 재열람 검증",
+  "satellite_reference": {
+    "provider": "NASA FIRMS",
+    "products": [
+      "VIIRS_NOAA20_NRT",
+      "VIIRS_NOAA21_NRT",
+      "VIIRS_SNPP_NRT",
+      "MODIS_NRT"
+    ],
+    "endpoint": "GET /api/satellite-hotspots",
+    "reference_only": true,
+    "usable_for_dispatch": false,
+    "live_state": "OK_WITH_DETECTIONS",
+    "live_count": 70,
+    "live_newest_acquired_at_kst": "2026-10-15T14:12:00+09:00",
+    "live_verified_at": "2026-10-15T19:08:34.748812+00:00",
+    "gk2a_fire_detection": {
+      "state": "OK_WITH_DETECTIONS",
+      "count": 1,
+      "newest_acquired_at_kst": "2026-10-16T04:00:00+09:00",
+      "fire_cells_total": 6,
+      "excluded_outside_rok": 5,
+      "fetched_at_kst": "2026-10-16T04:08:31.057619+09:00"
+    },
+    "fire_risk": {
+      "state": "OK",
+      "base_time_kst": "2026-10-15T09:00:00+09:00",
+      "valid_cells": 12965,
+      "distribution": {
+        "p50": 83.0,
+        "p90": 94.0,
+        "max": 98.0
+      },
+      "caption": "상대값 · 등급 기준 미정 · 사전 점검 참고(발신 아님)",
+      "usable_for_dispatch": false,
+      "top_regions_by_p90": [
+        [
+          "경북",
+          97.0
+        ],
+        [
+          "울산",
+          95.0
+        ],
+        [
+          "대전",
+          95.0
+        ],
+        [
+          "전북",
+          94.0
+        ],
+        [
+          "부산",
+          94.0
+        ]
+      ]
+    }
+  }
+}

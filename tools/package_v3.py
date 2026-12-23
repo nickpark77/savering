@@ -1,0 +1,42 @@
+import json,hashlib,zipfile
+from pathlib import Path
+root=Path(__file__).resolve().parents[1]
+names=["app.py","integrations.py","workspace.py","schema.sql","README.md","WORKSPACE.md","INTEGRATIONS.md","DESIGN_CONTRACT.md","requirements.lock","openapi.json","deploy/run.sh","deploy/evac-checkcall.service","deploy/evac-voice.caddy","tools/backup.py","tools/collect_sources.py","tools/configure_phone.py","tools/verify_real_ai.py","tools/verify_deployment_v3.py","tools/package_v3.py","data/source_summary.json","static/index.html","static/reference.css","static/workspace.css","static/operations.js","static/workspace.js","static/mark.svg","tests/test_workflow.py","tests/test_integrations.py","tests/test_workspace.py","tests/browser_workspace.py","tests/browser_phone_states.py","tests/browser_training_workspace.py","tests/browser_workspace_navigation.py","evidence/release.json"]
+files=[root/n for n in names]
+files += [p for p in (root/"evidence").glob("v3-*") if p.suffix in (".json",".png",".xml",".txt") and "failure" not in p.name]
+files += [root/"evidence/v2-real-ai.json"]
+files=sorted(set(files))
+for p in files:
+ assert p.is_file(),p
+ assert not any(x in p.parts for x in ("config","secrets","_tmp"))
+manifest=[{"path":str(p.relative_to(root)),"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
+(root/"release/MANIFEST-v3.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+target=root/"release/evac-checkcall-v3.0.zip"
+with zipfile.ZipFile(target,"w",zipfile.ZIP_DEFLATED) as z:
+ for p in files:z.write(p,"evac-checkcall/"+str(p.relative_to(root)))
+ z.write(root/"release/MANIFEST-v3.json","evac-checkcall/MANIFEST.json")
+sensitive=[]
+config_path=root/"config/integrations.json"
+if config_path.exists():
+ from cryptography.fernet import Fernet
+ cfg=json.loads(config_path.read_text())
+ if cfg.get("owner_cipher"):
+  number=Fernet((root/"data/secrets/fernet.key").read_bytes()).decrypt(cfg["owner_cipher"].encode()).decode()
+  national="0"+number[3:] if number.startswith("+82") else number
+  sensitive += [number,national,national[:3]+"-"+national[3:7]+"-"+national[7:]]
+ for key in ("account_sid","auth_token"):
+  if cfg.get(key):sensitive.append(cfg[key])
+key_path=root/"data/secrets/live-access.key"
+if key_path.exists():sensitive.append(key_path.read_text().strip())
+with zipfile.ZipFile(target) as z:
+ assert z.testzip() is None
+ assert not any("sqlite3" in n or "/secrets/" in n or "/config/" in n or "Caddyfile" in n for n in z.namelist())
+ for info in z.infolist():
+  if info.filename.endswith((".py",".js",".json",".md",".html",".txt",".xml")):
+   raw=z.read(info).decode("utf-8")
+   assert not any(value and value in raw for value in sensitive),info.filename
+sha=hashlib.sha256(target.read_bytes()).hexdigest()
+(root/"release/SHA256-v3.txt").write_text(sha+"  "+target.name+"\n")
+result={"files":len(files)+1,"bytes":target.stat().st_size,"sha256":sha,"secrets_config_database_excluded":True}
+(root/"release/PACKAGE-v3.json").write_text(json.dumps(result,indent=2))
+print(json.dumps(result))

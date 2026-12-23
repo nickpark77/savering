@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 · 지도 상황판 (시안 H3)</title>
+<link rel="stylesheet" href="h3.css">
+<script src="h3.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="word" href="g.html">세이브링</a>
+  <nav class="tabs" aria-label="상황판 메뉴">
+    <a href="#" class="tab">상황판</a>
+    <a href="#" class="tab is-on" aria-current="page">지도</a>
+    <a href="#" class="tab">목록</a>
+    <a href="#" class="tab">AI 도우미</a>
+    <a href="#" class="tab">연결 설정</a>
+  </nav>
+</header>
+
+<main class="board">
+  <section class="map" aria-label="가람마을 훈련 지도">
+    <svg class="field" id="field" viewBox="0 0 1000 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="합성 주민 40가구의 상태를 집 모양 마커로 표시한 추상 지도">
+      <defs>
+        <radialGradient id="h3-warm" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#f3b847" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#f3b847" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="h3-coral" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ff8a66" stop-opacity=".6"/>
+          <stop offset="1" stop-color="#ff8a66" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="ridges">
+        <path class="rg rg--4" pathLength="1" d="M0 150 C120 120 220 90 330 104 S520 160 640 120 S840 50 1000 70"/>
+        <path class="rg rg--3" pathLength="1" d="M0 250 C140 226 250 180 380 196 S580 250 700 214 S880 150 1000 170"/>
+        <path class="rg rg--2" pathLength="1" d="M0 380 C150 352 260 300 400 316 S600 380 720 336 S880 270 1000 292"/>
+        <path class="rg rg--1" pathLength="1" d="M0 560 C160 520 280 470 420 486 S620 548 740 506 S900 440 1000 462"/>
+      </g>
+      <path class="stream" pathLength="1" d="M0 650 C120 630 200 668 320 650 S520 600 640 640 S860 690 1000 660"/>
+      <path class="road" id="road" pathLength="1" d="M70 690 C150 640 210 590 300 580 S460 590 540 520 S600 400 690 360 S820 330 860 250 S880 170 905 130"/>
+      <g class="shelter" transform="translate(905 118)">
+        <circle class="shelter__ring" r="16"/>
+        <path class="shelter__mark" d="M0 -8 7 -5v5c0 4-3.5 6.5-7 8-3.5-1.5-7-4-7-8v-5Z"/>
+        <text class="maplabel" x="24" y="5">훈련 대피소</text>
+      </g>
+      <text class="maplabel maplabel--village" x="40" y="560">훈련 가람마을</text>
+      <g id="houses"></g>
+    </svg>
+
+    <ul class="legend" aria-label="범례">
+      <li><i class="lg lg--help"></i>도움 요청 7</li>
+      <li><i class="lg lg--evac"></i>대피 시작 응답 13</li>
+      <li><i class="lg lg--resp"></i>그 외 응답 4</li>
+      <li><i class="lg lg--none"></i>미응답·연결 실패 16</li>
+      <li><i class="lg lg--arr"></i>도착 확인 1</li>
+      <li><i class="lg lg--call"></i>재확인 전화 중</li>
+    </ul>
+    <p class="mapnote">합성 주민 위치는 시연용 배치입니다 · 실제 좌표 아님</p>
+  </section>
+
+  <aside class="panel" aria-label="현황">
+    <div class="flags">
+      <span class="flag flag--train">합성 훈련</span>
+      <span class="flag flag--off">실제 발신 꺼짐</span>
+    </div>
+
+    <dl class="stats">
+      <div class="stat"><dt>대상</dt><dd><b class="num" data-to="40">40</b><small>합성 주민</small></dd></div>
+      <div class="stat"><dt>응답</dt><dd><b class="num" data-to="24">24</b><small>대피 시작 13명 · 도착 아님</small></dd></div>
+      <div class="stat"><dt>미응답</dt><dd><b class="num" data-to="16">16</b><small>미응답·연결 실패</small></dd></div>
+      <div class="stat stat--alert"><dt>도움 요청</dt><dd><b class="num" data-to="7">7</b><small>배정 필요 6명</small></dd></div>
+      <div class="stat stat--ok"><dt>도착 확인</dt><dd><b class="num" data-to="1">1</b><small>현장 확인자 근거</small></dd></div>
+    </dl>
+
+    <section class="block">
+      <h2 class="h">상황 요약</h2>
+      <p class="sum">도움 요청 7명 중 6명은 조력자 배정이 필요합니다. 미응답·연결 실패 16명은 재확인할 수 있습니다(1인당 총 2회).</p>
+    </section>
+
+    <section class="block">
+      <h2 class="h">긴급 확인 대상 <span class="h__n">26명</span></h2>
+      <ul class="cards">
+        <li class="card"><span class="card__tag">도움 요청 · 배정 필요</span><b>훈련주민 006</b><span class="card__meta">보행 지원 · 전화 응답 1회 · 대피 미확인</span></li>
+        <li class="card"><span class="card__tag">도움 요청 · 배정 필요</span><b>훈련주민 011</b><span class="card__meta">보행 지원 · 전화 응답 1회 · 대피 미확인</span></li>
+        <li class="card card--none"><span class="card__tag">미응답 · 연결 실패</span><b>훈련주민 002</b><span class="card__meta">안내 지원 · 연결 실패 1회 · 대피 미확인</span></li>
+      </ul>
+      <a class="more" href="#">나머지 23명은 목록에서</a>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="act act--retry">미응답 재확인</button>
+      <button type="button" class="act act--stop">전체 중지</button>
+    </div>
+
+    <p class="neq"><span>전화 응답</span><em>≠</em><span>도착</span></p>
+  </aside>
+</main>
+</body>
+</html>

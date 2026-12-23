@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 — 숫자로 보는 골든타임</title>
+<meta name="description" content="세이브링은 산불 때 고령 주민에게 AI가 전화를 걸어 대피 여부를 묻고, 도착 확인까지 명단을 관리하는 서비스입니다.">
+<link rel="stylesheet" href="c.css">
+<script src="c.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="brand" href="/dashboard" aria-label="세이브링 홈">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7.2v8.3c0 6.7-6.2 10.9-11 13.5C11.2 26.4 5 22.2 5 15.5V7.2Z" fill="#e2a72e"/><path d="m11 16 3.6 3.6L21.5 12" fill="none" stroke="#0f2f57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand__name">세이브링</span>
+      <span class="brand__en">SaveRing</span>
+    </a>
+    <a class="btn btn--gold btn--sm" href="/dashboard">시작하기</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">2025년 봄 · 영남 산불</p>
+      <h1 id="hero-title" class="hero__title">대피 과정에서 숨진 31명.<br>대부분은 고령 주민이었습니다.</h1>
+      <div class="stat">
+        <p class="stat__num"><span class="count" data-to="93.3" data-dec="1">93.3</span><span class="stat__unit">%</span></p>
+        <p class="stat__label">60대 이상</p>
+      </div>
+      <p class="hero__note">사망자 30명 집계 시점 기준 60대 이상 28명. 70대 이상만 18명(60.0%)입니다.</p>
+      <p class="src">출처: 행정안전부(2025), 서울신문(2025)</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="/dashboard">시작하기</a>
+        <a class="btn btn--line" href="#why">왜 필요한가</a>
+      </div>
+    </div>
+
+    <figure class="dots">
+      <div class="dots__grid" role="img" aria-label="사망자 30명 중 70대 이상 18명, 60대 10명, 그 외 2명">
+        <span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span>
+        <span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span>
+        <span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span><span class="d d--70"></span>
+        <span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span>
+        <span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span><span class="d d--60"></span><span class="d d--etc"></span><span class="d d--etc"></span>
+      </div>
+      <figcaption class="dots__cap">
+        <span class="key"><i class="sw sw--70"></i>70대 이상 18명</span>
+        <span class="key"><i class="sw sw--60"></i>60대 10명</span>
+        <span class="key"><i class="sw sw--etc"></i>그 외 2명</span>
+        <span class="dots__base">점 1개 = 사망자 1명 · 30명 집계 기준</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="why" class="sec sec--light" aria-labelledby="s1-title">
+  <div class="wrap split">
+    <div class="split__text reveal">
+      <p class="sec__no">01</p>
+      <h2 id="s1-title" class="sec__title">문자는<br>읽히지 않았다</h2>
+      <blockquote class="quote">
+        <p>“구조된 노인들의 휴대전화엔 수십 건의 재난 문자가 읽히지도 않은 채 남아 있었다.”</p>
+        <footer>구조대원 증언 <span class="src src--dark">출처: 한국경제(2025)</span></footer>
+      </blockquote>
+      <p class="body">보내는 것으로 끝나는 안내는 받는 사람이 읽었는지 알 수 없습니다. 고령 주민에게는 직접 묻고, 대답을 들어야 합니다.</p>
+    </div>
+
+    <div class="phone-wrap reveal" aria-hidden="true">
+      <div class="phone">
+        <div class="phone__top"><span>메시지</span><span class="badge">읽지 않음</span></div>
+        <ul class="stack">
+          <li class="msg"><b>긴급재난문자</b>산불이 확산되고 있습니다. 인근 주민은 즉시 대피하시기 바랍니다.</li>
+          <li class="msg"><b>긴급재난문자</b>지정 대피 장소로 이동하시기 바랍니다.</li>
+          <li class="msg"><b>안전안내문자</b>산불 진행 방향을 확인하고 대피하십시오.</li>
+          <li class="msg"><b>긴급재난문자</b>마을 주민은 대피소로 이동 바랍니다.</li>
+          <li class="msg"><b>긴급재난문자</b>산불이 마을 쪽으로 번지고 있습니다.</li>
+        </ul>
+      </div>
+      <p class="phone__cap">예시 화면 · 문구는 이해를 돕기 위한 재구성</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white" aria-labelledby="s2-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="sec__no">02</p>
+      <h2 id="s2-title" class="sec__title">한 명씩 걸면 120분.<br>동시에 걸면 순서를 기다리지 않습니다.</h2>
+      <p class="body">주민 40명인 마을을 담당자 한 사람이 차례로 전화하면, 마지막 주민은 두 시간 가까이 지나서야 연락을 받습니다.</p>
+    </div>
+
+    <div class="race reveal" id="race">
+      <div class="race__row">
+        <div class="race__label"><b>사람이 한 명씩</b><span>담당자 1인 순차 통화</span></div>
+        <div class="race__track"><div class="race__fill race__fill--seq" id="seqFill"></div></div>
+        <div class="race__val"><span id="seqVal">120</span>분</div>
+      </div>
+      <div class="race__row">
+        <div class="race__label"><b>세이브링</b><span>승인된 주민에게 동시 발신</span></div>
+        <div class="race__track"><div class="race__fill race__fill--par" id="parFill"></div></div>
+        <div class="race__val race__val--par">동시 확인</div>
+      </div>
+      <div class="race__axis" aria-hidden="true"><span>0</span><span>30</span><span>60</span><span>90</span><span>120분</span></div>
+      <p class="assume"><b>계산 가정</b>주민 40명 × 통화 1건 평균 3분, 담당자 1인이 순차로 통화 = 120분. 동시 발신의 실제 소요 시간은 회선 수와 통화 상황에 따라 달라지며, 위 막대는 비교를 위한 도식입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--navy" aria-labelledby="s3-title">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="sec__no sec__no--gold">03</p>
+      <h2 id="s3-title" class="sec__title">세이브링이 하는 일</h2>
+      <p class="body body--inv">담당자가 승인한 주민에게만 전화를 겁니다. 대답을 듣고, 넘기고, 도착까지 지켜봅니다.</p>
+    </div>
+
+    <ol class="flow">
+      <li class="flow__step reveal">
+        <span class="flow__no">1</span>
+        <h3>응답</h3>
+        <p>AI가 주민에게 전화를 걸어 대피를 시작했는지, 도움이 필요한지 묻습니다.</p>
+      </li>
+      <li class="flow__step reveal">
+        <span class="flow__no">2</span>
+        <h3>인계</h3>
+        <p>대답이 없거나 도움을 요청한 주민은 조력자에게 넘깁니다.</p>
+      </li>
+      <li class="flow__step reveal">
+        <span class="flow__no">3</span>
+        <h3>도착 확인</h3>
+        <p>현장 도착이 확인될 때까지 그 주민은 명단에 남습니다.</p>
+      </li>
+    </ol>
+
+    <div class="neq reveal">
+      <p class="neq__big"><span>전화 응답</span><span class="neq__op" aria-label="같지 않음">≠</span><span>도착</span></p>
+      <p class="neq__sub">“지금 나가요”라는 대답은 출발했다는 뜻일 뿐입니다. 도착이 확인되기 전까지 확인은 끝나지 않습니다.</p>
+    </div>
+
+    <div class="roster reveal">
+      <div class="roster__head"><span>명단 예시</span><span class="tag">합성 훈련 자료 · 실제 발신 없음</span></div>
+      <table>
+        <caption class="sr">명단 예시: 주민별 전화 응답, 다음 조치, 도착 상태</caption>
+        <thead><tr><th scope="col">주민</th><th scope="col">전화 응답</th><th scope="col">다음 조치</th><th scope="col">도착</th></tr></thead>
+        <tbody>
+          <tr><td>주민 A</td><td><span class="st st--ok">대피 시작</span></td><td>이동 중</td><td><span class="st st--wait">미확인</span></td></tr>
+          <tr><td>주민 B</td><td><span class="st st--warn">응답 없음</span></td><td>조력자 인계</td><td><span class="st st--wait">미확인</span></td></tr>
+          <tr><td>주민 C</td><td><span class="st st--warn">도움 요청</span></td><td>조력자 인계</td><td><span class="st st--wait">미확인</span></td></tr>
+          <tr><td>주민 D</td><td><span class="st st--ok">대피 시작</span></td><td>—</td><td><span class="st st--done">도착 확인</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-title">
+  <div class="wrap end__in">
+    <h2 id="end-title" class="end__title">한 사람도 명단에서<br>놓치지 않도록.</h2>
+    <a class="btn btn--gold btn--lg" href="/dashboard">시작하기</a>
+    <p class="end__note">현재 합성 훈련 자료로 운영되며, 실제 주민에게 전화를 걸지 않습니다.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__brand">세이브링 SaveRing · AI 기반 산불 고령 주민 대피 확인 서비스</p>
+    <ul class="foot__src">
+      <li>사망자 31명, 30명 집계 시점 60대 이상 28명(93.3%)·70대 이상 18명(60.0%): 행정안전부(2025), 서울신문(2025)</li>
+      <li>구조대원 증언: 한국경제(2025)</li>
+      <li>120분: 주민 40명 × 통화 1건 평균 3분, 1인 순차 통화 가정에 따른 계산</li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

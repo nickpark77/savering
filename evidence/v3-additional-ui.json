@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "agent navigation survives direct link and reload",
+    "source view reload and return preserve task",
+    "readiness view reload and return preserve task",
+    "mobile progress actual data visible without horizontal overflow"
+  ],
+  "js_errors": []
+}

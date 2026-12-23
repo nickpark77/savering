@@ -1,0 +1,44 @@
+{
+  "desktop": {
+    "landing": {
+      "status": 200,
+      "title": "세이브링",
+      "has_csp_header": true,
+      "go_class": true,
+      "cta": "/dashboard"
+    },
+    "dashboard": {
+      "url": "https://saver.jinusinter.com/dashboard?c=cmp_7671e578afec3e7c#dashboard",
+      "title": "세이브링 · 산불 대피 상황판",
+      "total": "40",
+      "logo_href": "/dashboard",
+      "hscroll": false
+    }
+  },
+  "mobile": {
+    "landing": {
+      "status": 200,
+      "title": "세이브링",
+      "has_csp_header": true,
+      "go_class": true,
+      "cta": "/dashboard"
+    },
+    "dashboard": {
+      "url": "https://saver.jinusinter.com/dashboard?c=cmp_7671e578afec3e7c#dashboard",
+      "title": "세이브링 · 산불 대피 상황판",
+      "total": "40",
+      "logo_href": "/dashboard",
+      "hscroll": false
+    }
+  },
+  "workspace": {
+    "status": 200,
+    "brand_href": "/dashboard"
+  },
+  "live_redirect": "https://saver.jinusinter.com/workspace",
+  "page_errors": [],
+  "console_errors_or_csp": [
+    "Failed to load resource: the server responded with a status of 401 ()",
+    "Failed to load resource: the server responded with a status of 401 ()"
+  ]
+}

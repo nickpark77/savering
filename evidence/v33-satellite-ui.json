@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "real server: reference panel with count, newest KST, satellites, freshness, notice (OK_WITH_DETECTIONS 70)",
+    "source, licence, acknowledgement, limits and GK2A placeholder visible",
+    "existing return navigation unaffected",
+    "390px mobile: panel fits without horizontal scroll",
+    "fixture_only OK_EMPTY: shows 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only FETCH_FAILED: shows 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only NO_KEY: shows 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only HTTP 500: failure panel, not safety claim"
+  ],
+  "js_errors": [],
+  "live_state": "OK_WITH_DETECTIONS",
+  "live_count": 70,
+  "fixture_states_are_fixture_only": true
+}

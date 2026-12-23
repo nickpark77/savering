@@ -1,0 +1,49 @@
+{
+  "campaign": "cmp_56e057aa789e830c",
+  "status": "COMPLETE",
+  "outages": [
+    {
+      "zone": "훈련 가람마을",
+      "area": "3반",
+      "total": 10,
+      "attempted": 10,
+      "failed": 10,
+      "responded": 0,
+      "open": 10,
+      "label": "훈련 가람마을 3반",
+      "reason": "연결 실패 10명 / 발신 10명 — 기지국 소실·정전 등 통신 두절 가능성"
+    }
+  ],
+  "tiles": {
+    "total": 40,
+    "responded": 18,
+    "departed": 10,
+    "unanswered": 22,
+    "waiting": 0,
+    "help": 6,
+    "help_unassigned": 6,
+    "arrived": 0,
+    "conflicts": 0
+  },
+  "top10": [
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE",
+    "OUTAGE"
+  ],
+  "principles": 5,
+  "dialog_options": [
+    "산불",
+    "호우·침수",
+    "폭염",
+    "한파",
+    "평시 연락 점검"
+  ],
+  "page_errors": []
+}

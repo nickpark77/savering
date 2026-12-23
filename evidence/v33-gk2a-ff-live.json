@@ -1,0 +1,54 @@
+{
+ "source": "기상청 API허브 천리안2A 산불탐지(FF) nph-sat_ana_txt obs=ff",
+ "tm_kst": "202610160250",
+ "fetched_kst": "2026-10-16T03:25+09:00",
+ "grid": "900x900 KO 2km LCC (lat1=30,lat2=60,lat0=38,lon0=126; 모서리 29.312252N/116.75326E 일치)",
+ "cells": 810000,
+ "values": {
+  "0": 809992,
+  "1": 8
+ },
+ "fire_cells_rowcol": [
+  [
+   5,
+   63
+  ],
+  [
+   6,
+   63
+  ],
+  [
+   6,
+   64
+  ],
+  [
+   206,
+   175
+  ],
+  [
+   207,
+   175
+  ],
+  [
+   276,
+   327
+  ],
+  [
+   277,
+   327
+  ],
+  [
+   664,
+   670
+  ]
+ ],
+ "south_korea_fire_cells": 0,
+ "row_orientation": "북→남 가정 — 격자 위경도 API(1123) 확인 전",
+ "key_in_file": false,
+ "response_sha256": "d8d12241a7f4be41f052abec01182e00af76ef1aa0a9f0848c1be8347702ad3a",
+ "application": {
+  "api": "천리안 2A호 산불 관련(산불탐지, 산불위험도) 자료 조회",
+  "period": "2026-10-16~2028-10-16",
+  "status": "승인"
+ }
+}

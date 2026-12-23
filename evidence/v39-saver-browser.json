@@ -1,0 +1,82 @@
+{
+  "dashboard-desktop": {
+    "houses": {
+      "help": 7,
+      "none": 16,
+      "etc": 4,
+      "go": 12,
+      "done": 1
+    },
+    "on": 40,
+    "tiles": {
+      "all": "40",
+      "RESPONDED": "24",
+      "UNANSWERED": "16",
+      "HELP": "7",
+      "ARRIVED": "1"
+    },
+    "counting": 0,
+    "cards": 12,
+    "steps": 12,
+    "logo": "/",
+    "bg": "rgb(6, 13, 26)",
+    "hscroll": false,
+    "url": "https://saver.jinusinter.com/dashboard?c=cmp_7671e578afec3e7c#dashboard"
+  },
+  "tab-map": {
+    "current": "지도",
+    "hscroll": false
+  },
+  "tab-list": {
+    "current": "목록",
+    "hscroll": false
+  },
+  "tab-settings": {
+    "current": "연결 설정",
+    "hscroll": false
+  },
+  "tab-ai": {
+    "visible": true
+  },
+  "dashboard-mobile": {
+    "houses": {
+      "help": 7,
+      "none": 16,
+      "etc": 4,
+      "go": 12,
+      "done": 1
+    },
+    "on": 40,
+    "tiles": {
+      "all": "40",
+      "RESPONDED": "24",
+      "UNANSWERED": "16",
+      "HELP": "7",
+      "ARRIVED": "1"
+    },
+    "counting": 0,
+    "cards": 12,
+    "steps": 12,
+    "logo": "/",
+    "bg": "rgb(6, 13, 26)",
+    "hscroll": false,
+    "url": "https://saver.jinusinter.com/dashboard?c=cmp_7671e578afec3e7c#dashboard"
+  },
+  "reduced_motion": {
+    "houses_on_immediately": true,
+    "counting": 0
+  },
+  "api_tiles": {
+    "total": 40,
+    "responded": 24,
+    "departed": 13,
+    "unanswered": 16,
+    "waiting": 0,
+    "help": 7,
+    "help_unassigned": 6,
+    "arrived": 1,
+    "conflicts": 0
+  },
+  "page_errors": [],
+  "csp_violations": []
+}

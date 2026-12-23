@@ -1,0 +1,69 @@
+{
+ "backup": "data/backups/evac-20261016_040929-before-v33-test-cleanup.sqlite3",
+ "removed_ids": [
+  "cmp_b3936fdd90771b8f",
+  "cmp_46c6fe1c3b4878dc"
+ ],
+ "deleted_rows": {
+  "cmp_b3936fdd90771b8f": {
+   "conflicts": 1,
+   "events": 53,
+   "jobs": 40,
+   "agent_jobs": 3,
+   "workspace_tasks": 1,
+   "participants": 40,
+   "campaigns": 1
+  },
+  "cmp_46c6fe1c3b4878dc": {
+   "conflicts": 1,
+   "events": 53,
+   "jobs": 40,
+   "agent_jobs": 3,
+   "workspace_tasks": 1,
+   "participants": 40,
+   "campaigns": 1
+  }
+ },
+ "before": {
+  "campaigns": 5,
+  "participants": 160,
+  "jobs": 160,
+  "events": 213,
+  "conflicts": 4,
+  "agent_jobs": 14,
+  "workspace_tasks": 4,
+  "workspace_calls": 0,
+  "live_calls": 0,
+  "ai_usage": 19,
+  "helpers": 40
+ },
+ "after": {
+  "campaigns": 3,
+  "participants": 80,
+  "jobs": 80,
+  "events": 107,
+  "conflicts": 2,
+  "agent_jobs": 8,
+  "workspace_tasks": 2,
+  "workspace_calls": 0,
+  "live_calls": 0,
+  "ai_usage": 19,
+  "helpers": 40
+ },
+ "integrity_check": "ok",
+ "foreign_key_violations": 0,
+ "remaining_campaigns": [
+  [
+   "cmp_7671e578afec3e7c",
+   "2026-10-11T18:20:53.623441+00:00"
+  ],
+  [
+   "cmp_8fcef884f7dda358",
+   "2026-10-11T19:09:16.146001+00:00"
+  ],
+  [
+   "cmp_83d9e29c3a748d02",
+   "2026-10-11T19:17:24.590328+00:00"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": "3.0.0",
+  "updated_at": "2026-10-11T19:19:49.076761+00:00",
+  "summary": "Genspark UI 4.1 기준 초기화면·요청·실제 AI 분석·전화 실행·결과 작업공간 통합. 서버 58개, 브라우저 36개, 전화 상태 화면 대역 3개 통과. 실제 통화 미검증.",
+  "mode": "unified_workspace_with_real_local_ai_and_credential_gated_phone",
+  "production_ready": false,
+  "ui_reference": "사용자 확정 aitop100 Genspark UI 4.1",
+  "reference_css_sha256": "249f10fc708d41ce015bc2645dc646a2bef8ac13e0f8e4e7350dbeef5db3967b",
+  "ui_verified": true,
+  "llm_agent_enabled": true,
+  "llm_model": "qwen3:4b",
+  "supervisor_enabled": true,
+  "real_phone_calls_verified": false,
+  "phone_status": "WAITING_ACCOUNT_AND_CALLER_NUMBER",
+  "test_recipient_registered": true,
+  "test_recipient_mask": "010-****-7298",
+  "https_callback_verified": true,
+  "tests": {
+    "workflow": 30,
+    "integration": 19,
+    "workspace": 9,
+    "browser_workspace": 13,
+    "browser_training": 19,
+    "browser_navigation": 4,
+    "phone_ui_fixtures": 3
+  },
+  "actual_ai_case_id": "cmp_8fcef884f7dda358",
+  "synthetic_training_case_id": "cmp_83d9e29c3a748d02",
+  "limits": {
+    "test_calls_per_day": 2,
+    "seconds_per_call": 90,
+    "supervisor_inferences_per_day": 24,
+    "request_and_attachment_utf8_bytes": 5000
+  },
+  "blocking_conditions": [
+    "Twilio 계정·발신번호 미등록",
+    "사업자 사전검사 및 본인 번호 실제 수신·응답 검증"
+  ],
+  "evidence": [
+    "v3-all-tests.xml",
+    "v3-browser.json",
+    "v3-training-browser.json",
+    "v3-additional-ui.json",
+    "v3-phone-ui-fixtures.json"
+  ]
+}

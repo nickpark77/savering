@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 — 한 통의 전화</title>
+<meta name="description" content="산불이 났을 때 AI가 고령 주민에게 전화를 걸어 대피를 시작했는지, 도움이 필요한지 확인합니다.">
+<link rel="stylesheet" href="b.css">
+<script src="b.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/dashboard" aria-label="세이브링 처음 화면">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-6 11.5-11 14-5-2.5-11-7-11-14V7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 16 3.5 3.5L21 12.5" fill="none" stroke="#e2a72e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="brand__name">세이브링</span><span class="brand__en">SaveRing</span>
+    </a>
+    <a class="top__link" href="/dashboard">대시보드</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">산불 고령 주민 대피 확인 서비스</p>
+        <h1 class="hero__title">대피하셨는지,<br>전화로 여쭙니다.</h1>
+        <p class="hero__lead">산불이 나면 AI가 주민 한 분 한 분께 전화를 걸어 대피를 시작했는지, 도움이 필요한지 확인합니다. 대답이 없으면 미리 등록한 조력자에게 바로 넘깁니다.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/dashboard">시작하기</a>
+          <a class="btn btn--ghost" href="#how" data-scroll>어떻게 작동하나요</a>
+        </div>
+      </div>
+
+      <div class="stage" data-call data-phase="ring" role="group" aria-label="전화 예시">
+        <svg class="scene" viewBox="0 0 640 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7e3bf"/>
+              <stop offset=".55" stop-color="#f1c48f"/>
+              <stop offset="1" stop-color="#e7a274"/>
+            </linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/>
+              <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="600" fill="url(#sky)"/>
+          <circle cx="250" cy="300" r="56" fill="#fbe9c4" opacity=".85"/>
+          <g class="smoke">
+            <ellipse cx="330" cy="246" rx="70" ry="16" fill="#9b8d86" opacity=".28"/>
+            <ellipse cx="390" cy="222" rx="56" ry="12" fill="#9b8d86" opacity=".2"/>
+            <ellipse cx="290" cy="268" rx="44" ry="10" fill="#9b8d86" opacity=".22"/>
+          </g>
+          <path d="M0 330 C80 300 150 318 230 296 S380 290 450 300 560 280 640 292 V600 H0Z" fill="#c99073"/>
+          <path class="ember" d="M352 296 l6 -9 4 7 5 -6 3 9Z" fill="#d4612f"/>
+          <path d="M0 380 C110 350 200 372 300 352 S480 356 640 340 V600 H0Z" fill="#8c6458"/>
+          <path d="M0 440 C140 418 260 432 380 420 S560 424 640 414 V600 H0Z" fill="#4b3d3f"/>
+          <g fill="#3a2f31">
+            <path d="M18 432 l18 -58 18 58Z"/><path d="M42 436 l14 -44 14 44Z"/>
+            <path d="M208 426 l16 -50 16 50Z"/>
+          </g>
+          <g class="house">
+            <ellipse class="house__glow" cx="135" cy="400" rx="80" ry="60" fill="url(#glow)"/>
+            <path d="M71 438 V392 L135 352 L199 392 V438Z" fill="#2f2628"/>
+            <path d="M59 396 L135 346 L211 396" fill="none" stroke="#2a2123" stroke-width="10" stroke-linejoin="round"/>
+            <rect class="house__win" x="93" y="398" width="34" height="26" rx="2" fill="#ffd479"/>
+            <path d="M110 398 v26 M93 411 h34" stroke="#2f2628" stroke-width="2.5"/>
+            <rect x="151" y="404" width="26" height="34" fill="#4a3a3a"/>
+          </g>
+        </svg>
+
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__ring" aria-hidden="true">
+              <span class="ring__icon">
+                <svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l2 4.6-1.9 1.5a11 11 0 0 0 5.8 5.8l1.5-1.9L21 15l-.5 2.4A2.2 2.2 0 0 1 18.4 19C10.4 18.6 5.4 13.6 5 5.6a2.2 2.2 0 0 1 1.6-2.1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="ring__label">전화가 왔습니다</span>
+              <span class="ring__caller">세이브링 대피 확인</span>
+            </div>
+            <div class="phone__call">
+              <div class="call__head">
+                <span class="call__caller">세이브링 대피 확인</span>
+                <span class="call__time" data-timer>통화 중 0:00</span>
+              </div>
+              <div class="call__log" aria-live="polite">
+                <p class="bubble b1">산불 대피 확인 전화입니다.</p>
+                <p class="bubble b2">대피를 시작하셨나요?</p>
+                <div class="keys">
+                  <button type="button" class="key" data-reply="go"><span class="key__num">1</span>대피 시작</button>
+                  <button type="button" class="key key--help" data-reply="help"><span class="key__num">2</span>도움 필요</button>
+                </div>
+                <p class="bubble bubble--reply" data-reply-text hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="replay" data-replay>처음부터 다시</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div class="wrap why__grid">
+      <div>
+        <p class="eyebrow">2025년 봄, 영남 산불</p>
+        <h2 id="why-title" class="h2">대피 과정에서<br>31명이 숨졌습니다.</h2>
+      </div>
+      <div class="why__fact">
+        <p class="why__num"><strong>93.3%</strong><span>60대 이상</span></p>
+        <p class="why__text">사망자 30명이 집계된 시점에 60대 이상이 28명이었습니다. 연락이 닿지 않거나 혼자 움직이기 어려운 분들께 위험이 몰렸습니다.</p>
+        <p class="src">출처: 행정안전부·서울신문(2025)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="how-title" tabindex="-1">
+    <div class="wrap">
+      <p class="eyebrow">어떻게 작동하나요</p>
+      <h2 id="how-title" class="h2">네 단계로, 한 분도 놓치지 않습니다</h2>
+      <ol class="steps" data-steps>
+        <li class="step">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="9" y="7" width="22" height="27" rx="3"/><path d="M15 7V4.5h10V7"/><path d="m14 20 4 4 8-8"/></svg></span>
+          <span class="step__no">1</span>
+          <h3 class="step__title">담당자 승인</h3>
+          <p class="step__text">지자체 담당자가 전화를 걸 대상 주민을 확인하고 승인합니다.</p>
+        </li>
+        <li class="step">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M12 7l4-1 3 7-3 2.4a17 17 0 0 0 9 9L27.4 21l7 3-1 4a3.5 3.5 0 0 1-3.3 2.7C18.5 30 10.6 22 10 10.3A3.5 3.5 0 0 1 12 7Z"/><path d="M25 5a10 10 0 0 1 10 10M25 10.5a4.5 4.5 0 0 1 4.5 4.5"/></svg></span>
+          <span class="step__no">2</span>
+          <h3 class="step__title">AI 전화</h3>
+          <p class="step__text">AI가 음성전화로 대피를 시작했는지, 도움이 필요한지 여쭙니다.</p>
+        </li>
+        <li class="step">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="11" cy="13" r="4.5"/><circle cx="29" cy="13" r="4.5"/><path d="M3 32c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5M21 32c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5"/><path d="M16 13h8m-3-3 3 3-3 3"/></svg></span>
+          <span class="step__no">3</span>
+          <h3 class="step__title">조력자 인계</h3>
+          <p class="step__text">대답이 없거나 도움을 요청한 분은 미리 등록한 조력자에게 넘깁니다.</p>
+        </li>
+        <li class="step">
+          <span class="step__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 35s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18Z"/><path d="m15 17 3.5 3.5L25 14"/></svg></span>
+          <span class="step__no">4</span>
+          <h3 class="step__title">도착 확인</h3>
+          <p class="step__text">현장 담당자가 안전한 곳 도착을 확인할 때까지 명단에 남깁니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="rule-title">
+    <div class="wrap rule__in">
+      <h2 id="rule-title" class="rule__eq"><span>전화 응답</span><span class="rule__ne" aria-hidden="true">≠</span><span class="sr">은</span><span>도착</span><span class="sr">이 아닙니다</span></h2>
+      <p class="rule__text">“대피를 시작했다”는 대답은 출발했다는 뜻입니다. 세이브링은 현장 담당자가 도착을 직접 확인하기 전까지 그분을 명단에서 지우지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__in">
+      <h2 class="h2 cta__title">훈련 자료로 먼저 살펴보세요</h2>
+      <div class="actions">
+        <a class="btn btn--primary" href="/dashboard">시작하기</a>
+        <a class="btn btn--ghost" href="#how" data-scroll>어떻게 작동하나요</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span class="foot__brand">세이브링 SaveRing</span>
+    <span class="foot__note">합성 훈련 자료로 운영 · 실제 전화 발신 없음</span>
+  </div>
+</footer>
+</body>
+</html>

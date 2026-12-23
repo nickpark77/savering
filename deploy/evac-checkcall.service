@@ -1,0 +1,16 @@
+[Unit]
+Description=Evac CheckCall synthetic training application
+After=network-online.target
+[Service]
+Type=simple
+WorkingDirectory=/home/nickpark77/plan/사업계획서/20260928_AI디지털사회문제해결챌린지/개발/app
+ExecStart=/home/nickpark77/plan/사업계획서/20260928_AI디지털사회문제해결챌린지/개발/app/.venv/bin/python -m uvicorn app:app --host 100.106.185.56 --port 8126 --no-access-log --proxy-headers --forwarded-allow-ips 100.106.185.56,127.0.0.1
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=TMPDIR=/home/nickpark77/plan/사업계획서/20260928_AI디지털사회문제해결챌린지/개발/app/_tmp
+Environment=EVAC_WORKER=1
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

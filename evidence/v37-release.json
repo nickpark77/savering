@@ -1,0 +1,28 @@
+{
+  "version": "3.7.0",
+  "product_name": "세이브링(SaveRing)",
+  "subtitle": "AI 기반 산불 고령 주민 대피 확인 서비스",
+  "zip": "release/evac-checkcall-v3.7.0.zip",
+  "files": 189,
+  "bytes": 13233028,
+  "sha256": "ddf874cc5cf0751bc95a7374026a18ef15d773262145d4aecbe08fe9ad778f6f",
+  "secrets_config_database_excluded": true,
+  "health": {
+    "ok": true,
+    "version": "3.7.0",
+    "real_calls": false
+  },
+  "server_tests": 138,
+  "browser": {
+    "browser_assistant_v36": 8,
+    "browser_dashboard_v35": 15
+  },
+  "backup": "_backup_v361_20261017155522/",
+  "internal_ids_kept": [
+    "evac-checkcall.service",
+    "evac-checkcall-v*.zip",
+    "EVAC_* env",
+    "/api/* routes",
+    "data/evac.sqlite3"
+  ]
+}

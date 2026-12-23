@@ -1,0 +1,19 @@
+{
+  "desktop": {
+    "tooltip": "훈련주민 002 · 조치 필요 · 미응답·연결 실패",
+    "panel_title": "훈련주민 002",
+    "panel_has_history": 1,
+    "legend": "조치 필요 | 23 | 명 | 도움 요청 7 · | 미응답·연결 실패 16 | 대피 중 | 16 | 명 | 대피 시작 응답 12 · | 그 밖의 응답 4 | 도착 확인 | 1 | 명",
+    "hscroll": false,
+    "no_state_change": true
+  },
+  "mobile": {
+    "tooltip": "훈련주민 002 · 조치 필요 · 미응답·연결 실패",
+    "panel_title": "훈련주민 002",
+    "panel_has_history": 1,
+    "legend": "조치 필요 | 23 | 명 | 도움 요청 7 · | 미응답·연결 실패 16 | 대피 중 | 16 | 명 | 대피 시작 응답 12 · | 그 밖의 응답 4 | 도착 확인 | 1 | 명",
+    "hscroll": false,
+    "no_state_change": true
+  },
+  "errors": []
+}

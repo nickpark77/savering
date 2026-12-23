@@ -1,0 +1,10 @@
+{
+  "fixture_only": true,
+  "real_call_made": false,
+  "checks": [
+    "review gate and task-scoped phone request",
+    "stop action and outcome update in same result panel",
+    "phone action never navigates away from workspace"
+  ],
+  "js_errors": []
+}

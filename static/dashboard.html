@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세이브링 · 산불 대피 상황판</title>
+<link rel="icon" href="/static/mark.svg">
+<link rel="stylesheet" href="/static/dashboard.css?v=4.3.0-3">
+<script src="/static/dashboard.js?v=4.3.0-3" defer></script>
+</head>
+<body>
+<header class="bar">
+ <div class="bar-in">
+  <a class="service" href="/">세이브링</a>
+  <nav class="mainnav" aria-label="주 메뉴">
+   <a href="#dashboard" data-view="dashboard">상황판</a>
+   <a href="#map" data-view="map">지도</a>
+   <a href="#list" data-view="list">목록</a>
+   <a href="#ai" data-ai-nav>AI 도우미</a>
+   <a href="#settings" data-view="settings">연결 설정</a>
+   <span class="tab-ink" aria-hidden="true"></span>
+  </nav>
+  <label class="role" for="role">시연 역할
+   <select id="role"><option value="operator">운영 담당자</option><option value="approver">승인 책임자</option><option value="field">현장 확인자</option><option value="helper">조력자 01</option></select>
+  </label>
+ </div>
+</header>
+<main id="main" class="wrap">
+ <section class="head">
+  <div class="head-left">
+   <div class="scope">
+    <label class="sr" for="campaign">캠페인</label><select id="campaign" class="campaign"></select>
+    <span class="seg" role="group" aria-label="보기 범위"><button type="button" data-scope="current" aria-pressed="true">현재 캠페인</button><button type="button" data-scope="all" aria-pressed="false">전체 기록</button></span>
+    <button type="button" class="textbtn" id="new-training">＋ 새 훈련</button>
+   </div>
+   <h1 id="page-title">산불 대피 상황판</h1>
+   <div class="badges" id="badges"></div>
+  </div>
+  <div class="actions" id="actions"></div>
+ </section>
+ <div id="view"></div>
+</main>
+<aside id="rp" class="rp" aria-labelledby="rp-title" hidden></aside>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

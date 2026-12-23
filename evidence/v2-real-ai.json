@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-10-11T18:39:22.558926+00:00",
+  "actual_model_inference": true,
+  "provider_call_made": false,
+  "speech_cases": [
+    {
+      "input": "걷기 어려워요. 이동을 도와주세요.",
+      "expected": "HELP",
+      "actual": {
+        "intent": "HELP"
+      },
+      "duration": 12.34,
+      "tokens": 11,
+      "model": "qwen3:4b",
+      "pass": true
+    },
+    {
+      "input": "지금 집에서 나와 대피소로 이동을 시작했어요.",
+      "expected": "DEPARTED",
+      "actual": {
+        "intent": "DEPARTED"
+      },
+      "duration": 4.98,
+      "tokens": 14,
+      "model": "qwen3:4b",
+      "pass": true
+    }
+  ],
+  "supervisor_jobs": [
+    {
+      "id": "ai_77d222300cc7f30aae22794b",
+      "status": "COMPLETE",
+      "result_json": "{\"summary\": \"대피확인콜 총괄 관리 에이전트 운영 현황\", \"priorities\": [\"NO_ANSWER\", \"HELP\", \"IDENTITY\", \"CONFLICT\", \"FOLLOW_UP\"], \"next_action\": \"미응답 확인(16건) 및 도움요청 인계 검토(7건) 우선 처리\", \"needs_human\": true}",
+      "model": "qwen3:4b",
+      "duration": 58.61,
+      "tokens": 104
+    }
+  ]
+}

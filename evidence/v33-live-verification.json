@@ -1,0 +1,81 @@
+{
+  "verified_at": "2026-10-15T18:08:01.873328+00:00",
+  "service_version": "3.3.0",
+  "endpoint": "GET /api/satellite-hotspots",
+  "authenticated_status": 200,
+  "unauthenticated_status": 401,
+  "state": "OK_WITH_DETECTIONS",
+  "count": 70,
+  "newest_acquired_at_kst": "2026-10-15T14:12:00+09:00",
+  "data_age_minutes": 776,
+  "fetched_at_kst": "2026-10-16T03:08:01.851460+09:00",
+  "satellites": {
+    "NOAA-21": 2,
+    "NOAA-20": 64,
+    "Suomi NPP": 3,
+    "Terra": 1
+  },
+  "regions": {
+    "전남": 31,
+    "경남": 4,
+    "충남": 7,
+    "강원": 3,
+    "부산": 4,
+    "광주": 8,
+    "전북": 9,
+    "경북": 3,
+    "충북": 1
+  },
+  "excluded_outside_rok": 5,
+  "sources": [
+    {
+      "source": "VIIRS_NOAA20_NRT",
+      "status": "OK",
+      "error": null,
+      "count": 64,
+      "rejected_rows": 0
+    },
+    {
+      "source": "VIIRS_NOAA21_NRT",
+      "status": "OK",
+      "error": null,
+      "count": 6,
+      "rejected_rows": 0
+    },
+    {
+      "source": "VIIRS_SNPP_NRT",
+      "status": "OK",
+      "error": null,
+      "count": 3,
+      "rejected_rows": 0
+    },
+    {
+      "source": "MODIS_NRT",
+      "status": "OK",
+      "error": null,
+      "count": 2,
+      "rejected_rows": 0
+    }
+  ],
+  "providers": [
+    {
+      "id": "NASA_FIRMS",
+      "state": "OK_WITH_DETECTIONS",
+      "count": 70
+    },
+    {
+      "id": "KMA_GK2A_FF",
+      "state": "NO_KEY",
+      "count": null
+    }
+  ],
+  "first_call_seconds": 1.06,
+  "cached_call_seconds": 0.0,
+  "cached_same_fetch": true,
+  "key_absent_from_response": true,
+  "key_absent_from_disk_cache": true,
+  "disk_cache_mode": "0o600",
+  "reference_only": true,
+  "usable_for_dispatch": false,
+  "note": "실제 NASA FIRMS 호출 1회(4개 제품). 개수·시각만 기록하며 키·좌표 목록은 기록하지 않음. 열점은 참고 정보이며 발신 근거가 아님."
+}

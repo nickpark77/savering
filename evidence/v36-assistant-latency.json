@@ -1,0 +1,38 @@
+{
+  "model_seconds": {
+    "briefing": [
+      2.84,
+      4.41,
+      2.75,
+      1.88
+    ],
+    "priority": [
+      4.68,
+      7.01,
+      6.13,
+      4.49
+    ],
+    "draft": [
+      2.58,
+      3.94,
+      2.39
+    ],
+    "intent": [
+      1.17,
+      1.59,
+      3.02,
+      0.67
+    ]
+  },
+  "ui_wall_seconds_last_run": {
+    "briefing": 6.9,
+    "briefing_source": "AI",
+    "priority": 8.4,
+    "priority_source": "AI",
+    "draft": 4.4,
+    "draft_source": "AI",
+    "intent": 2.7
+  },
+  "model": "qwen3:4b (로컬 Ollama 127.0.0.1:11435, num_thread 2)",
+  "note": "모델 시간은 assistant_runs.duration 실측. 화면 시간은 순서 대기 포함."
+}

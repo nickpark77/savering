@@ -1,0 +1,73 @@
+/* 세이브링 랜딩 시안 G — F 타이포 + 능선 위 집 불빛 */
+:root{
+  --bg:#060d1a;
+  --land:#0a1526;
+  --ink:#f3f1ec;
+  --muted:#aab4c3;
+  --gold:#e2a72e;
+  --ridge:#7f8ea6;
+  --ridge-back:#2e3c53;
+  --cream:#ece4d2;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.copy{position:relative;z-index:1;height:64%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4vh 24px 0;text-align:center}
+.mark{display:inline-flex;flex-direction:column;align-items:stretch}
+.title{margin:0;font-size:clamp(64px,10vw,144px);font-weight:700;letter-spacing:-.03em;line-height:1;display:flex}
+.ch{display:inline-block}
+.rule{display:block;width:100%;height:2px;background:var(--gold);margin:clamp(24px,3.6vw,40px) 0 clamp(22px,2.8vw,30px);transform-origin:left center}
+.sub{margin:0;font-size:clamp(16px,1.5vw,20px);color:var(--muted);letter-spacing:.01em;word-break:keep-all}
+.cta{margin-top:clamp(32px,4.4vw,48px);display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 40px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:16px;font-weight:600;letter-spacing:.08em;border-radius:2px;transition:background-color .2s,color .2s}
+.cta:hover{background:var(--gold);color:var(--bg)}
+.cta:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:38%}
+.land{fill:var(--land)}
+.line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line--front{stroke:var(--ridge);stroke-width:1.4}
+.line--back{stroke:var(--ridge-back);stroke-width:1.2}
+.house{fill:var(--land);stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.window{fill:#f3b847}
+
+/* 타이포 (F와 동일 타이밍) */
+.js .ch,.js .sub,.js .cta{opacity:0}
+.js .rule{transform:scaleX(0)}
+.js.go .ch{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.js.go .ch:nth-child(2){animation-delay:.16s}
+.js.go .ch:nth-child(3){animation-delay:.32s}
+.js.go .ch:nth-child(4){animation-delay:.48s}
+.js.go .rule{animation:draw-x 1s cubic-bezier(.65,0,.35,1) 1.25s forwards}
+.js.go .sub{animation:fade-up .9s ease 2.15s forwards}
+.js.go .cta{animation:fade-up .9s ease 2.45s forwards}
+
+/* 능선 → 집 → 불빛: 타이포가 자리 잡는 동안 아래에서 조용히 그려지고, 집 불빛은 타이포가 끝난 뒤 켜진다 */
+.js .line,.js .house{stroke-dasharray:1;stroke-dashoffset:1}
+.js .land,.js .window,.js .glow{opacity:0}
+.js.go .line--back{animation:draw 3.4s cubic-bezier(.45,.05,.3,1) 1.2s forwards}
+.js.go .line--front{animation:draw 3.2s cubic-bezier(.45,.05,.3,1) .9s forwards}
+.js.go .land{animation:fade 2.2s ease 2s forwards}
+.js.go .house{animation:draw 1.3s ease-out 3.4s forwards}
+.js.go .window{animation:fade 1s ease 4.6s forwards}
+.js.go .glow{animation:fade 1.6s ease 4.8s forwards,breathe 4.5s ease-in-out 6.4s infinite alternate}
+
+@keyframes rise{from{opacity:0;transform:translateY(.18em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes draw-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes breathe{from{opacity:1}to{opacity:.55}}
+
+@media (max-width:600px){
+  .copy{height:60%}
+  .ridge{height:40%;width:calc(40svh * 3.6);left:50%;right:auto;transform:translateX(-57%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .ch,.js .sub,.js .cta,.js .land,.js .window,.js .glow{opacity:1}
+  .js .rule{transform:none}
+  .js .line,.js .house{stroke-dashoffset:0}
+  .js.go *{animation:none!important}
+  .cta{transition:none}
+}

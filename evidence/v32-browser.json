@@ -1,0 +1,21 @@
+{
+  "checks": [
+    "reference layout: request-first entry, attachment, action, agent/history navigation",
+    "request and attachment persist into same task",
+    "real-call prerequisites block dispatch inside task; implementation details hidden",
+    "actual model result completed in the same three-pane workspace",
+    "left history / middle request-progress / wider right result",
+    "download contains this task's request, attachment, actual AI result and phone status",
+    "evidence tab and keyboard tab navigation",
+    "private authentication and preflight retain current task; no call made",
+    "task and actual AI result survive reload",
+    "new-material rerun restores request and attachments",
+    "history returns to the same task and result",
+    "390/768/1280px responsive layout; mobile conversation/result switch",
+    "old separate phone page redirects to unified entry"
+  ],
+  "js_errors": [],
+  "real_model": true,
+  "real_call_made": false,
+  "case_id": "cmp_8fcef884f7dda358"
+}

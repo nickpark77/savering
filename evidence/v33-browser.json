@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-10-15T18:20:31.300164+00:00",
+  "runs": {
+    "browser_workspace": {
+      "result": "FAIL",
+      "checks": null,
+      "note": "기존 실패(v3.1 문구 \"지원 통신 환경 확정 대기\" 기대, v3.2에서 \"Naver 연동 승인 대기\"로 변경됨). v3.2 대체 검사 browser_workspace_v32 13개 통과. 위성 변경과 무관."
+    },
+    "browser_workspace_v32": {
+      "result": "PASS",
+      "checks": 13
+    },
+    "browser_phone_states": {
+      "result": "PASS",
+      "checks": 3
+    },
+    "browser_training_workspace": {
+      "result": "PASS",
+      "checks": 19,
+      "note": "자료실 카드 수 단언을 위성 패널 제외(.output-paper:not(.sat-panel))로 조정 후 통과. 조정 전 4≠3으로 실패했음."
+    },
+    "browser_workspace_navigation": {
+      "result": "PASS",
+      "checks": 4,
+      "note": "자료실 카드 수 단언을 위성 패널 제외(.output-paper:not(.sat-panel))로 조정 후 통과. 조정 전 4≠3으로 실패했음."
+    },
+    "browser_supported_provider": {
+      "result": "FAIL",
+      "checks": null,
+      "note": "기존 실패(버전 3.1.0 고정 단언, v3.2 시점에도 불일치). 위성 변경과 무관."
+    },
+    "browser_provider_selection": {
+      "result": "PASS",
+      "checks": 6,
+      "note": "버전 단언 3.2.0→3.3.0 갱신 후 통과."
+    },
+    "browser_satellite_v33": {
+      "result": "PASS",
+      "checks": 8
+    }
+  },
+  "passed_scripts": 6,
+  "failed_scripts": 2,
+  "passed_checks": 53,
+  "logs_and_overwritten_outputs": "evidence/v33-regression/ (기존 v3·v32 증거 파일은 원본으로 복원)",
+  "excluded_legacy": [
+    "browser_flow.py(v1 화면)",
+    "browser_integrations.py(v2 /static/live.html)"
+  ],
+  "real_call_made": false
+}

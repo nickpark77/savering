@@ -1,0 +1,9 @@
+{
+  "version": "3.2.0",
+  "decision_id": "evac-provider-20261012",
+  "active_phone_provider": null,
+  "phone_state": "WAITING_SUPPORTED_PROVIDER",
+  "missing_count": 8,
+  "selection_route_in_openapi": true,
+  "reference_css_sha256": "249f10fc708d41ce015bc2645dc646a2bef8ac13e0f8e4e7350dbeef5db3967b"
+}

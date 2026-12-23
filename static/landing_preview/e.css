@@ -1,0 +1,48 @@
+:root{
+  --bg:#faf8f4; --navy:#0f2f57; --cobalt:#1d4f8f; --ink:#3a424b; --gold:#e2a72e; --line:#0f2f57; --line-soft:#c9c3b8; --land:#f2ece2;
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--navy);font-family:var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,p{margin:0}
+
+.page{position:relative;height:100vh;height:100dvh;min-height:100%}
+.copy{position:relative;z-index:1;padding:clamp(72px,14vh,148px) clamp(24px,9vw,160px) 0}
+.title{font-size:clamp(56px,8.4vw,124px);line-height:1.05;font-weight:800;letter-spacing:-.035em;color:var(--navy)}
+.sub{margin-top:clamp(16px,2.4vh,28px);font-size:clamp(19px,1.6vw,24px);line-height:1.55;font-weight:500;color:var(--ink);max-width:22em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;margin-top:clamp(32px,5vh,52px);padding:0 34px;border-radius:12px;background:var(--navy);color:#fff;font-size:19px;font-weight:700;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--cobalt)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+.ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:46vh;height:46dvh}
+.land{fill:var(--land)}
+.line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.line--front{stroke:var(--line);stroke-width:1.6}
+.line--back{stroke:var(--line-soft);stroke-width:1.2}
+.house{fill:var(--bg);stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.window{fill:var(--gold)}
+.glow{opacity:.9}
+
+/* motion: draw the ridge, then the house, then the window lights */
+.js .line,.js .house{stroke-dasharray:1;stroke-dashoffset:1}
+.js .land,.js .window,.js .glow{opacity:0}
+.js .is-on .line--front{animation:draw 3.6s cubic-bezier(.45,.05,.3,1) .2s forwards}
+.js .is-on .line--back{animation:draw 3.8s cubic-bezier(.45,.05,.3,1) .7s forwards}
+.js .is-on .land{animation:fade 2.4s ease 1.6s forwards}
+.js .is-on .house{animation:draw 1.4s ease-out 3.2s forwards}
+.js .is-on .window{animation:fade 1.2s ease 4.5s forwards}
+.js .is-on .glow{animation:fade 1.8s ease 4.7s forwards,breathe 5s ease-in-out 6.5s infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@keyframes breathe{from{opacity:1}to{opacity:.6}}
+
+@media (max-width:600px){
+  .ridge{height:40vh;height:40dvh;width:calc(40vh * 3.6);width:calc(40dvh * 3.6);max-width:none;left:50%;right:auto;transform:translateX(-57%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .line,.js .house{stroke-dashoffset:0}
+  .js .land,.js .window,.js .glow{opacity:1}
+  .js .is-on *{animation:none !important}
+  .btn{transition:none}
+}

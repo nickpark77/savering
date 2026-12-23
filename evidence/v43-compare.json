@@ -1,0 +1,437 @@
+{
+  "assumptions": {
+    "answer_prob": 0.65,
+    "help_share": 0.15,
+    "unclear_share": 0.2,
+    "ring_s": [
+      5,
+      20
+    ],
+    "no_answer_s": 30,
+    "fail_s": 5,
+    "manual_talk_s": [
+      60,
+      120
+    ],
+    "manual_gap_s": [
+      10,
+      20
+    ],
+    "ars_talk_s": [
+      30,
+      45
+    ],
+    "manual_callers": 2,
+    "lines": 10,
+    "attempts": 2,
+    "outage_share": 0.25,
+    "field_staff": 4,
+    "visit_min": [
+      10,
+      20
+    ]
+  },
+  "runs": 400,
+  "compare": {
+    "40명": {
+      "현행(사람 2명)": {
+        "list_min": {
+          "median": 42.2,
+          "p90": 44.4
+        },
+        "done_min": {
+          "median": 42.2,
+          "p90": 44.4
+        },
+        "field_min": {
+          "median": 68.3,
+          "p90": 77.1
+        },
+        "help_min": {
+          "median": 38.7,
+          "p90": 42.7
+        },
+        "outage_min": null,
+        "staff_call_min": {
+          "median": 82.6,
+          "p90": 86.7
+        },
+        "unconfirmed_list": {
+          "median": 5.0,
+          "p90": 8
+        },
+        "unconfirmed": {
+          "median": 5.0,
+          "p90": 8
+        }
+      },
+      "세이브링(10회선)": {
+        "list_min": {
+          "median": 4.7,
+          "p90": 5.0
+        },
+        "done_min": {
+          "median": 10.4,
+          "p90": 13.2
+        },
+        "field_min": {
+          "median": 43.2,
+          "p90": 56.8
+        },
+        "help_min": {
+          "median": 6.8,
+          "p90": 11.4
+        },
+        "outage_min": null,
+        "staff_call_min": {
+          "median": 10.4,
+          "p90": 15.8
+        },
+        "unconfirmed_list": {
+          "median": 12.0,
+          "p90": 15
+        },
+        "unconfirmed": {
+          "median": 7.0,
+          "p90": 10
+        }
+      }
+    },
+    "40명 · 통신 두절": {
+      "현행(사람 2명)": {
+        "list_min": {
+          "median": 35.2,
+          "p90": 37.3
+        },
+        "done_min": {
+          "median": 35.2,
+          "p90": 37.3
+        },
+        "field_min": {
+          "median": 93.0,
+          "p90": 103.2
+        },
+        "help_min": {
+          "median": 31.0,
+          "p90": 35.4
+        },
+        "outage_min": {
+          "median": 8.8,
+          "p90": 10.1
+        },
+        "staff_call_min": {
+          "median": 68.7,
+          "p90": 72.2
+        },
+        "unconfirmed_list": {
+          "median": 14.0,
+          "p90": 16
+        },
+        "unconfirmed": {
+          "median": 14.0,
+          "p90": 16
+        }
+      },
+      "세이브링(10회선)": {
+        "list_min": {
+          "median": 3.9,
+          "p90": 4.2
+        },
+        "done_min": {
+          "median": 8.4,
+          "p90": 10.8
+        },
+        "field_min": {
+          "median": 72.4,
+          "p90": 83.7
+        },
+        "help_min": {
+          "median": 4.1,
+          "p90": 8.8
+        },
+        "outage_min": {
+          "median": 0.6,
+          "p90": 0.8
+        },
+        "staff_call_min": {
+          "median": 8.1,
+          "p90": 12.7
+        },
+        "unconfirmed_list": {
+          "median": 19.0,
+          "p90": 22
+        },
+        "unconfirmed": {
+          "median": 15.0,
+          "p90": 18
+        }
+      }
+    },
+    "80명": {
+      "현행(사람 2명)": {
+        "list_min": {
+          "median": 84.0,
+          "p90": 86.4
+        },
+        "done_min": {
+          "median": 84.0,
+          "p90": 86.4
+        },
+        "field_min": {
+          "median": 126.8,
+          "p90": 141.2
+        },
+        "help_min": {
+          "median": 79.9,
+          "p90": 84.7
+        },
+        "outage_min": null,
+        "staff_call_min": {
+          "median": 166.0,
+          "p90": 171.0
+        },
+        "unconfirmed_list": {
+          "median": 10.0,
+          "p90": 14
+        },
+        "unconfirmed": {
+          "median": 10.0,
+          "p90": 14
+        }
+      },
+      "세이브링(10회선)": {
+        "list_min": {
+          "median": 8.6,
+          "p90": 8.9
+        },
+        "done_min": {
+          "median": 19.6,
+          "p90": 23.0
+        },
+        "field_min": {
+          "median": 80.9,
+          "p90": 102.2
+        },
+        "help_min": {
+          "median": 15.6,
+          "p90": 20.9
+        },
+        "outage_min": null,
+        "staff_call_min": {
+          "median": 21.0,
+          "p90": 27.5
+        },
+        "unconfirmed_list": {
+          "median": 24.0,
+          "p90": 29
+        },
+        "unconfirmed": {
+          "median": 15.0,
+          "p90": 20
+        }
+      }
+    },
+    "80명 · 통신 두절": {
+      "현행(사람 2명)": {
+        "list_min": {
+          "median": 69.8,
+          "p90": 72.2
+        },
+        "done_min": {
+          "median": 69.8,
+          "p90": 72.2
+        },
+        "field_min": {
+          "median": 177.8,
+          "p90": 191.6
+        },
+        "help_min": {
+          "median": 65.6,
+          "p90": 70.1
+        },
+        "outage_min": {
+          "median": 8.7,
+          "p90": 10.1
+        },
+        "staff_call_min": {
+          "median": 137.6,
+          "p90": 142.5
+        },
+        "unconfirmed_list": {
+          "median": 27.0,
+          "p90": 30
+        },
+        "unconfirmed": {
+          "median": 27.0,
+          "p90": 30
+        }
+      },
+      "세이브링(10회선)": {
+        "list_min": {
+          "median": 7.0,
+          "p90": 7.3
+        },
+        "done_min": {
+          "median": 15.4,
+          "p90": 19.0
+        },
+        "field_min": {
+          "median": 137.4,
+          "p90": 152.0
+        },
+        "help_min": {
+          "median": 11.8,
+          "p90": 16.8
+        },
+        "outage_min": {
+          "median": 0.6,
+          "p90": 0.7
+        },
+        "staff_call_min": {
+          "median": 16.0,
+          "p90": 23.1
+        },
+        "unconfirmed_list": {
+          "median": 38.0,
+          "p90": 42
+        },
+        "unconfirmed": {
+          "median": 31.0,
+          "p90": 34
+        }
+      }
+    }
+  },
+  "capacity": {
+    "40명·4회선": {
+      "median": 10.3,
+      "p90": 10.8
+    },
+    "40명·10회선": {
+      "median": 4.7,
+      "p90": 5.0
+    },
+    "40명·30회선": {
+      "median": 2.5,
+      "p90": 2.6
+    },
+    "80명·4회선": {
+      "median": 20.0,
+      "p90": 20.6
+    },
+    "80명·10회선": {
+      "median": 8.6,
+      "p90": 8.9
+    },
+    "80명·30회선": {
+      "median": 3.5,
+      "p90": 3.8
+    },
+    "500명·4회선": {
+      "median": 121.5,
+      "p90": 123.1
+    },
+    "500명·10회선": {
+      "median": 49.2,
+      "p90": 49.9
+    },
+    "500명·30회선": {
+      "median": 17.1,
+      "p90": 17.4
+    },
+    "2000명·4회선": {
+      "median": 484.4,
+      "p90": 487.6
+    },
+    "2000명·10회선": {
+      "median": 194.4,
+      "p90": 195.7
+    },
+    "2000명·30회선": {
+      "median": 65.5,
+      "p90": 66.0
+    }
+  },
+  "sensitivity": [
+    {
+      "case": "응답률 50%",
+      "n": 80,
+      "manual_median_min": 82.1,
+      "ars_median_min": 17.1,
+      "ratio": 4.8,
+      "manual_field_min": 162.8,
+      "ars_field_min": 121.0,
+      "field_ratio": 1.3
+    },
+    {
+      "case": "응답률 80%",
+      "n": 80,
+      "manual_median_min": 83.1,
+      "ars_median_min": 21.9,
+      "ratio": 3.8,
+      "manual_field_min": 102.0,
+      "ars_field_min": 51.7,
+      "field_ratio": 2.0
+    },
+    {
+      "case": "사람 통화 짧게(40~80초)",
+      "n": 80,
+      "manual_median_min": 65.9,
+      "ars_median_min": 17.4,
+      "ratio": 3.8,
+      "manual_field_min": 110.2,
+      "ars_field_min": 79.1,
+      "field_ratio": 1.4
+    },
+    {
+      "case": "사람 4명",
+      "n": 80,
+      "manual_median_min": 42.9,
+      "ars_median_min": 14.6,
+      "ratio": 2.9,
+      "manual_field_min": 84.8,
+      "ars_field_min": 75.7,
+      "field_ratio": 1.1
+    },
+    {
+      "case": "세이브링 4회선",
+      "n": 80,
+      "manual_median_min": 83.7,
+      "ars_median_min": 31.0,
+      "ratio": 2.7,
+      "manual_field_min": 128.1,
+      "ars_field_min": 91.8,
+      "field_ratio": 1.4
+    },
+    {
+      "case": "안내 음성 길게(45~70초)",
+      "n": 80,
+      "manual_median_min": 83.8,
+      "ars_median_min": 22.3,
+      "ratio": 3.8,
+      "manual_field_min": 126.0,
+      "ars_field_min": 84.6,
+      "field_ratio": 1.5
+    },
+    {
+      "case": "현장 확인자 2명",
+      "n": 80,
+      "manual_median_min": 83.7,
+      "ars_median_min": 19.9,
+      "ratio": 4.2,
+      "manual_field_min": 159.2,
+      "ars_field_min": 131.2,
+      "field_ratio": 1.2
+    },
+    {
+      "case": "방문 길게(20~40분)",
+      "n": 80,
+      "manual_median_min": 83.8,
+      "ars_median_min": 19.8,
+      "ratio": 4.2,
+      "manual_field_min": 172.1,
+      "ars_field_min": 141.0,
+      "field_ratio": 1.2
+    }
+  ]
+}

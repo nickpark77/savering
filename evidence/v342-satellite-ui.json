@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "real server: FIRMS OK_WITH_DETECTIONS 152 + GK2A OK_EMPTY 0 + FR OK p90 94 with KST time, freshness, notice, relative-value label",
+    "source, licence, acknowledgement, limits visible",
+    "existing return navigation unaffected",
+    "390px mobile: panel fits without horizontal scroll",
+    "fixture_only OK_EMPTY: both sources show 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only FETCH_FAILED: both sources show 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only NO_KEY: both sources show 자료 없음 ≠ 안전, never 안전/위험 없음",
+    "fixture_only HTTP 500: failure panel, not safety claim"
+  ],
+  "js_errors": [],
+  "live": {
+    "firms": [
+      "OK_WITH_DETECTIONS",
+      152
+    ],
+    "gk2a": [
+      "OK_EMPTY",
+      0
+    ],
+    "fire_risk": [
+      "OK",
+      "2026-10-15T09:00:00+09:00",
+      {
+        "p50": 83,
+        "p90": 94,
+        "max": 98
+      }
+    ]
+  },
+  "fixture_states_are_fixture_only": true
+}

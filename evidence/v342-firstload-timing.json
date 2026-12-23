@@ -1,0 +1,52 @@
+{
+ "before": {
+  "version": "3.4.1 (before warm-up)",
+  "measured_at": "2026-10-16T05:51:04+0900",
+  "calls": [
+   {
+    "call": "cold_first",
+    "seconds": 14.68,
+    "firms": "OK_WITH_DETECTIONS",
+    "ff": "OK_EMPTY",
+    "fr": "OK"
+   },
+   {
+    "call": "cached_second",
+    "seconds": 0.01,
+    "firms": "OK_WITH_DETECTIONS",
+    "ff": "OK_EMPTY",
+    "fr": "OK"
+   }
+  ]
+ },
+ "after": {
+  "version": "3.4.2",
+  "measured_at": "2026-10-16T05:58:22+0900",
+  "calls": [
+   {
+    "call": "cold_first_right_after_restart",
+    "seconds": 1.55,
+    "firms": "OK_WITH_DETECTIONS",
+    "ff": "LOADING",
+    "fr": "LOADING"
+   },
+   {
+    "call": "first_all_loaded",
+    "seconds": 0.02,
+    "firms": "OK_WITH_DETECTIONS",
+    "ff": "OK_EMPTY",
+    "fr": "OK",
+    "seconds_after_cold_call": 3.2
+   },
+   {
+    "call": "cached_next",
+    "seconds": 0.01,
+    "firms": "OK_WITH_DETECTIONS",
+    "ff": "OK_EMPTY",
+    "fr": "OK"
+   }
+  ],
+  "request_wait_seconds_total": 1.5,
+  "note": "캐시 파일을 비운 냉시작 기준. 이전 버전은 첫 요청이 외부 3종 조회를 모두 기다렸다(실측 14.68초, 이전 브라우저 검사 30초 초과 1회). 현재는 3종을 병렬로 시작해 합계 최대 1.5초만 기다린 뒤 캐시/LOADING을 반환하고, 백그라운드 warm-up(TTL 도달 시, 45~75초 지터 주기)이 채운다."
+ }
+}

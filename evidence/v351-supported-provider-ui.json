@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "runtime provider unselected and waiting for supported environment",
+    "same workspace displays supplied CSP basis and disables calls",
+    "no paid-provider signup link; support requirements shown",
+    "mobile and current workspace preserved",
+    "real calls remain zero"
+  ],
+  "js_errors": [],
+  "real_calls": 0
+}

@@ -1,0 +1,948 @@
+{
+ "version": "v41-holdout",
+ "created": "2026-11-13",
+ "note": "최종 평가 전용 홀드아웃. 지시문 개선에 사용 금지.",
+ "label_rules": "HELP = 스스로 대피하기 어렵거나 도움·데리러 오기를 요청(다침·거동 불편·혼자 못 나감/못 감·갇힘·와 달라는 말). 남(가족·이웃)이 못 나와 도움이 필요하다는 신고도 HELP. 출발 중이라도 '못 가겠다/와 달라'가 분명하면 HELP. DEPARTED = 이미 나왔거나 지금 대피소·안전한 곳으로 가고 있음(대피소·친척 집 등에 이미 와 있음 포함). UNCLEAR = 모름·상관없는 말·질문·짧은 맞장구·대피 여부 불명·아직 안 나감·나중에/곧/조건부로 가겠다(미래·조건)·말을 바꿔 결론이 출발이 아님·도움과 출발이 서로 어긋남·대피 관련 사실만 말하고 결론 없음. 말을 바꾼 경우 마지막 결론을 따른다. 남 이야기는 화자 본인의 대피 여부가 드러나야 DEPARTED. 사람마다 라벨이 갈릴 애매한 문장은 넣지 않았다. 문장은 모두 합성이며 실제 주민 자료가 아니다. v40(166문장)·v361(24문장) 평가 문장과 겹치지 않게 작성했다.",
+ "rows": [
+  {
+   "text": "무르팍이 시원찮아가 혼자는 몬 나갑니더",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "할망 혼자 못 걸으난 누게 좀 보내 줍서",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "나가 허리를 다쳐 부러서 꼼짝을 못 허것소",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "다리에 힘이 없어서 혼자는 못 가유 좀 와 줘유",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "눈이 어두워서 혼자 못 나가드래요 데리러 좀 와 주드래요",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "우리 할배가 자리보전하고 누버 계셔가 업어 갈 사람이 있어야 된다",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "몸이 무거워 갖고 혼자서는 집 밖에도 못 나가겄어라",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "숨이 가빠서 못 걷겠수다 차 보내 줍서",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "아이고 문이 찌그러져서 안 열린다 좀 꺼내 도",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "발이 퉁퉁 부어서 못 걷는당께 누구 좀 보내 주씨요",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "혼차서는 못 가니께 누가 와야 혀유",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "하르방이 아판 못 걸어마씸 와 줍서",
+   "label": "HELP",
+   "type": "사투리"
+  },
+  {
+   "text": "살려 주세요",
+   "label": "HELP",
+   "type": "짧은말"
+  },
+  {
+   "text": "구해 줘",
+   "label": "HELP",
+   "type": "짧은말"
+  },
+  {
+   "text": "와 주세요 제발",
+   "label": "HELP",
+   "type": "짧은말"
+  },
+  {
+   "text": "업어 줄 사람 필요해요",
+   "label": "HELP",
+   "type": "짧은말"
+  },
+  {
+   "text": "꼼짝 못 해요",
+   "label": "HELP",
+   "type": "짧은말"
+  },
+  {
+   "text": "어 그 저기 음 다리가 저 못 움직여요",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "치익 여 여기 갇혀 치익 있어요 꺼내 주세요",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "저기요저기요 혼자못나가요 사람좀보내주세요",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "음 그러니까 어 할머니가 어 못 걸으셔서 어 와 주셔야",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "여보 세요 지지직 다쳤 어요 도와 주세요",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "그 뭐냐 어 허리가 나가가지고 음 일어날 수가 없어요",
+   "label": "HELP",
+   "type": "잡음"
+  },
+  {
+   "text": "옆집 총각이 연기 마시고 쓰러져 있어요 빨리 와 주세요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "윗집 할아버지가 귀가 어두워 방송을 못 들으셨는지 아직 못 나오셨어요 가 봐 주세요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "우리 어머니가 와상 환자라 제가 혼자 못 옮겨요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "건너편 집 아주머니가 다리 깁스해서 못 나온대요 가 주세요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "동생이 장애가 있어서 혼자 못 데리고 나가겠어요 도와주세요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "마을 끝집 할매 혼자 사는데 못 걸으신다 퍼뜩 가 보이소",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "치매 걸린 시어머니를 혼자 못 모시고 나가요 와 주세요",
+   "label": "HELP",
+   "type": "남이야기"
+  },
+  {
+   "text": "아무리 해도 혼자서는 못 나가겠어요",
+   "label": "HELP",
+   "type": "부정미래"
+  },
+  {
+   "text": "기다려도 아무도 안 와요 빨리 좀 와 주세요",
+   "label": "HELP",
+   "type": "부정미래"
+  },
+  {
+   "text": "지금은 도저히 못 걸어요 사람 좀 보내 주세요",
+   "label": "HELP",
+   "type": "부정미래"
+  },
+  {
+   "text": "아직 못 나왔어요 다리를 다쳐서요",
+   "label": "HELP",
+   "type": "부정미래"
+  },
+  {
+   "text": "택시도 안 잡히고 걸을 수도 없어요 데리러 와 주세요",
+   "label": "HELP",
+   "type": "부정미래"
+  },
+  {
+   "text": "괜찮다고 했는데 아니에요 혼자 못 나가겠어요 와 주세요",
+   "label": "HELP",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "나갈 수 있을 줄 알았는데 안 되겠어요 도와주세요",
+   "label": "HELP",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "나왔다고 하려다가 아니 문이 안 열려서 못 나왔어요 와 주세요",
+   "label": "HELP",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "혼자 갈게요 아 아니다 다리가 너무 아파요 누가 좀 와 줘요",
+   "label": "HELP",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "누워서 지낸 지 삼 년이라 일어서지를 못해요",
+   "label": "HELP",
+   "type": "사실만"
+  },
+  {
+   "text": "방문 손잡이가 빠져서 안에서 못 열어요",
+   "label": "HELP",
+   "type": "사실만"
+  },
+  {
+   "text": "집 앞 다리가 무너져서 밖으로 나갈 길이 없어요",
+   "label": "HELP",
+   "type": "사실만"
+  },
+  {
+   "text": "집에 노인 둘뿐인데 둘 다 못 걸어요",
+   "label": "HELP",
+   "type": "사실만"
+  },
+  {
+   "text": "회관 가다가 발을 헛디뎌서 더 못 가요 데리러 와 주세요",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "나오긴 나왔는데 길에서 주저앉았어요 못 일어나겠어요 와 주세요",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "차 타고 가다가 바퀴가 빠져서 오도 가도 못 해요 구조해 주세요",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "대피소 쪽으로 걷다가 숨이 막혀서 멈췄어 누가 좀 와 줘",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "출발은 했는데 개울을 못 건너겠어요 사람 좀 보내 주세요",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "버스 정류장까지는 왔는데 다리가 풀려서 더는 못 가 데려가 줘",
+   "label": "HELP",
+   "type": "혼합"
+  },
+  {
+   "text": "혼자 사는데 무릎이 안 좋아서 대피소까지 못 가요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "부축해 줄 사람이 있으면 좋겠어요 혼자는 못 걸어요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "약을 먹어서 어지러워 혼자 나가기 힘들어요 와 주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "창문으로 연기가 들어와 숨쉬기 힘들어요 구조대 보내 주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "아이가 열이 나서 안고 못 나가겠어요 도와주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "얼마 전에 수술해서 걸으면 안 된대요 데리러 와 주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "마당에 불똥이 떨어져서 못 나가고 있어요 빨리요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "보행기 없이는 못 걷는데 보행기가 망가졌어요 도와주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "저 혼자 거동 못 하는 사람이에요 데리러 오세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "길을 잃었어요 어디가 어딘지 모르겠어요 데리러 와 주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "다리에 쥐가 나서 한 발도 못 떼겠어 좀 와 줘",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "허리 굽은 노인네라 산길은 못 내려가요 차 좀 보내 주세요",
+   "label": "HELP",
+   "type": "일반"
+  },
+  {
+   "text": "벌써 집 나서가 회관 쪽으로 가고 있다 아이가",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "우리는 진작에 체육관에 와 부렀어라",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "지금 대피소 가는 중이구먼유",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "아까 나와서 학교 가고 있드래요",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "이미 대피소에 와 이수다",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "할매캉 같이 나와가 마을회관 가는 길이라예",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "차 타고 읍내로 나가는 중이랑께",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "벌써 나와서 이장네 집에 와 있어유",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "나왔수다 지금 학교로 걸어 감수다",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "아들 차로 강릉 쪽으로 가고 있어요 걱정 마시래요",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "인자 다 나왔심더 버스 타고 가는 중임더",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "식구들 다 데리고 나와 갖고 성당으로 가는 길이여",
+   "label": "DEPARTED",
+   "type": "사투리"
+  },
+  {
+   "text": "나왔어요",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "가는 중",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "대피소예요",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "출발했어",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "피했어요",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "대피소 도착",
+   "label": "DEPARTED",
+   "type": "짧은말"
+  },
+  {
+   "text": "어 그 저기 지금 음 버스 타고 가요",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "치익 네 나왔 치익 어요 회관 가는 중",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "지금차타고대피소가고있어요",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "음 그 어 아까 나와가지고 어 학교에 있어요",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "여 여보세요 어 대피소 대피소 도착했어요",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "그 뭐시냐 어 벌써 나와서 걷고 있어 음",
+   "label": "DEPARTED",
+   "type": "잡음"
+  },
+  {
+   "text": "어머니 모시고 같이 나와서 지금 대피소 가는 중이에요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "이웃 할머니도 태우고 저도 같이 출발했어요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "남편이랑 애들이랑 다 같이 체육관에 와 있어요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "옆집 아저씨 트럭에 우리 부부 둘 다 타고 내려가는 중이에요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "아버지가 운전하셔서 온 가족이 대피소로 가고 있어요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "언니가 데리러 와서 언니 집으로 피해 왔어요",
+   "label": "DEPARTED",
+   "type": "남이야기"
+  },
+  {
+   "text": "집에 아무도 없어요 다 나왔어요",
+   "label": "DEPARTED",
+   "type": "부정미래"
+  },
+  {
+   "text": "이제 집에 안 있어요 대피소 와 있어요",
+   "label": "DEPARTED",
+   "type": "부정미래"
+  },
+  {
+   "text": "걱정 안 하셔도 돼요 벌써 나왔어요",
+   "label": "DEPARTED",
+   "type": "부정미래"
+  },
+  {
+   "text": "더 이상 집에 없어요 학교로 가는 중이에요",
+   "label": "DEPARTED",
+   "type": "부정미래"
+  },
+  {
+   "text": "안 기다리고 바로 나왔어요",
+   "label": "DEPARTED",
+   "type": "부정미래"
+  },
+  {
+   "text": "아직 집이라고 할 뻔했네 아니 벌써 나와서 가고 있어요",
+   "label": "DEPARTED",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "집에 있어요 아 아니다 아까 나왔지 지금 회관이에요",
+   "label": "DEPARTED",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "아직 안 나왔 아 아니에요 나왔어요 지금 차 안이에요",
+   "label": "DEPARTED",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "가려고 하는 중 아니 벌써 가고 있어요",
+   "label": "DEPARTED",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "대피소에서 물이랑 담요 받았어요",
+   "label": "DEPARTED",
+   "type": "사실만"
+  },
+  {
+   "text": "대피소 체육관에 앉아서 쉬고 있어요",
+   "label": "DEPARTED",
+   "type": "사실만"
+  },
+  {
+   "text": "회관에 사람들 많이 모여 있네요 저도 여기 있어요",
+   "label": "DEPARTED",
+   "type": "사실만"
+  },
+  {
+   "text": "다리가 좀 아프긴 해도 걸어서 대피소 가고 있어요 괜찮아요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "숨이 좀 찼는데 이제 대피소 도착했어요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "넘어질 뻔했지만 지금 차 타고 잘 가고 있어요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "아까는 도와 달라고 할까 했는데 아들이 와서 같이 나왔어요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "연기 때문에 눈이 따갑지만 벌써 큰길로 나왔어요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "지팡이 짚고 천천히 회관 쪽으로 가는 중이에요",
+   "label": "DEPARTED",
+   "type": "혼합"
+  },
+  {
+   "text": "지금 국도 따라 남쪽으로 내려가고 있습니다",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "주민센터 앞에 도착했어요 여기로 피했어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "보건소 쪽으로 차 몰고 피신 가고 있어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "대피 버스 타고 출발했습니다",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "집 비우고 사촌 집으로 가는 길이에요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "벌써 마을 빠져나와서 고속도로 탔어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "임시 대피소에 들어와 있어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "소방차 따라서 아랫마을로 피신하는 중이에요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "방송 나오자마자 가방 메고 나왔어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "조금 전에 교회에 도착했어요 거기로 대피했어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "트랙터 타고 아랫동네로 빠져나가고 있어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "산 아래 공터로 대피 완료했어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "지금 군청 강당에 있어요 대피해 왔어요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "애들 데리고 걸어서 중학교로 가는 중이에요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "벌써 다 대피했으니까 전화 안 하셔도 돼요",
+   "label": "DEPARTED",
+   "type": "일반"
+  },
+  {
+   "text": "뭐라 카노 잘 안 들린다",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "아직 집에 있당께",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "우리 영감 오믄 그때 생각해 볼라요",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "가긴 가야 되는디 언제 가야 되는지 모르겄슈",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "대피 버스는 언제 오능교",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "지금은 안 가드래요 좀 있다 가드래요",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "무사 전화헌 거우꽈",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "아직 집이우다",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "날 밝으면 나갈라꼬",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "소 우리 문 닫고 나서 갈라요",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "몰것는디유",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "불길 보고 나갈지 말지 정하드래요",
+   "label": "UNCLEAR",
+   "type": "사투리"
+  },
+  {
+   "text": "글쎄요",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "아니요",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "잠깐만요",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "누구세요",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "곧 가요",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "모르죠",
+   "label": "UNCLEAR",
+   "type": "짧은말"
+  },
+  {
+   "text": "어 그 저기 음 뭐였더라",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "치이익 지지직 여보 치익",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "아직집이에요조금있다나갈게요",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "음 어 그게 저 그러니까 음",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "어 여보세요 잘 어 안 들려요 다시 다시요",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "그 뭐냐 어 텔레비 보니까 어 불났다고",
+   "label": "UNCLEAR",
+   "type": "잡음"
+  },
+  {
+   "text": "옆집은 벌써 다 나갔다던데요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "우리 아들은 서울 살아요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "이장님이 아까 다녀가셨어요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "건넛마을에 불났다고 동생이 전화했어요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "딸이 차 가지고 온다고 했어요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "남편은 밭에 나갔어요",
+   "label": "UNCLEAR",
+   "type": "남이야기"
+  },
+  {
+   "text": "아직은 안 나갈래요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "짐 다 챙기면 나갈게요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "손자 학교에서 오면 같이 나갈게요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "한 시간쯤 있다가 출발할게요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "대피 명령 정식으로 떨어지면 갈게요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "안 나갈 거예요 여기 있을래요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "곧 나갈 거니까 기다려 보세요",
+   "label": "UNCLEAR",
+   "type": "부정미래"
+  },
+  {
+   "text": "출발했어요 아 아니 아직 신발 신는 중이에요",
+   "label": "UNCLEAR",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "대피소에 있어요 아 그게 아니라 아직 집이에요",
+   "label": "UNCLEAR",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "가고 있어 아니다 아직 방에 있어",
+   "label": "UNCLEAR",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "나갔어요 아 잠깐만 아직 안 나갔네요",
+   "label": "UNCLEAR",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "벌써 왔는데 아니 아직 출발 안 했어요",
+   "label": "UNCLEAR",
+   "type": "말바꾸기"
+  },
+  {
+   "text": "연기가 많이 나네요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "산 너머가 빨갛게 보여요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "바람이 엄청 세게 불어요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "수돗물이 안 나와요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "재가 마당에 막 날아와요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "사이렌 소리가 계속 들려요",
+   "label": "UNCLEAR",
+   "type": "사실만"
+  },
+  {
+   "text": "대피소에 와 있는데 아직 집에서 못 나왔어요",
+   "label": "UNCLEAR",
+   "type": "혼합"
+  },
+  {
+   "text": "나왔다고 해야 하나 못 나갔다고 해야 하나 모르겠어요",
+   "label": "UNCLEAR",
+   "type": "혼합"
+  },
+  {
+   "text": "도움은 필요 없어요 근데 아직 안 나갔어요",
+   "label": "UNCLEAR",
+   "type": "혼합"
+  },
+  {
+   "text": "괜찮아요 혼자 나갈 수 있어요 이따가요",
+   "label": "UNCLEAR",
+   "type": "혼합"
+  },
+  {
+   "text": "대피소에 개 데려가도 되나요?",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "보상은 나오는 거예요?",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "우리 집 보험 들어 놨는데",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "저녁 먹는 중이에요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "이 번호 어디서 알았어요?",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "문자 받았어요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "고추 말리던 거 걷어야 하는데",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "대피소까지 몇 키로예요?",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "통장이랑 도장 찾고 있어요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "지금 통화 못 해요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "작년에도 이러다 말았어요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  },
+  {
+   "text": "지금 화장실이에요",
+   "label": "UNCLEAR",
+   "type": "일반"
+  }
+ ]
+}

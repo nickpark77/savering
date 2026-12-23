@@ -1,0 +1,216 @@
+{
+  "version": "3.6.1",
+  "updated_at": "2026-10-15T22:29:52.990985+00:00",
+  "summary": "AI 도우미 품질 보완(의도 분류 AI 22/24 vs 규칙 16/24, 문안 칸 채우기·문장 검사, 경과 시간 표현). 서버 138개, 화면 AI 카드 8·상황판 15 통과.",
+  "mode": "unified_workspace_with_real_local_ai_and_credential_gated_phone",
+  "production_ready": false,
+  "ui_reference": "BC Wildfire Service Dashboard(상황판, 대표 승인 2026-10-16) · AI 도우미 작업공간은 Genspark UI 4.1",
+  "ui_verified": true,
+  "llm_agent_enabled": true,
+  "llm_model": "qwen3:4b",
+  "supervisor_enabled": true,
+  "real_phone_calls_verified": false,
+  "phone_status": "WAITING_SUPPORTED_PROVIDER",
+  "test_recipient_registered": true,
+  "test_recipient_mask": "010-****-7298",
+  "https_callback_verified": true,
+  "tests": {
+    "workflow": 30,
+    "integrations": 21,
+    "workspace": 9,
+    "provider_selection": 10,
+    "satellite": 41,
+    "dashboard": 12,
+    "assistant": 15,
+    "server_total": 138,
+    "source": "evidence/v361-tests.xml testcase 수",
+    "browser": {
+      "browser_assistant_v36": 8,
+      "browser_dashboard_v35": 15
+    },
+    "browser_note": "운영 DB 사본을 쓰는 별도 서버(127.0.0.1:8127)에서 AI 카드·상황판만 재실행. 다른 화면 검사는 v3.6.0 결과(v36-regression)와 코드 변경 범위 밖."
+  },
+  "actual_ai_case_id": "cmp_8fcef884f7dda358",
+  "synthetic_training_case_id": "cmp_83d9e29c3a748d02",
+  "limits": {
+    "test_calls_per_day": 2,
+    "seconds_per_call": 90,
+    "supervisor_inferences_per_day": 24,
+    "request_and_attachment_utf8_bytes": 5000
+  },
+  "blocking_conditions": [
+    "① 대회 CSP 계정 — NHN Cloud 승인",
+    "② 상품 한도 — NHN TTS·STT·문자 상품의 지원·한도",
+    "③ 회선 지원 범위 — 회선 후보(기관 전화망 1순위/통신사·음성발신 사업자 2순위)의 최소 채널·대회 지원 포함 여부",
+    "④ 번호·회선·요금 — 기관 명의 발신번호·국내 회선·통화료·수신거부·장애 연락처",
+    "⑤ API 규격 — 발신·중지·상태·응답 API와 시험 환경",
+    "⑥ 녹취·개인정보 — 녹취 비활성화 또는 승인된 보관·삭제",
+    "⑦ 실통화·재난 용도 — 재난 용도 허용·증설 방식·본인 번호 시험 모드 실통화 결과",
+    "전화 회선 어댑터 구현·시험 모드 실통화"
+  ],
+  "evidence": [
+    "v361-tests.xml",
+    "v361-assistant-ui.json",
+    "v361-intent-eval.json",
+    "v361-ai-card-desktop.png",
+    "v361-ai-card-mobile.png",
+    "v361-dashboard-ai-desktop.png",
+    "v361-dashboard-ai-mobile.png",
+    "v361-regression/"
+  ],
+  "previous_version_tests": {
+    "workflow": 30,
+    "integration": 19,
+    "workspace": 9,
+    "browser_workspace": 13,
+    "browser_training": 19,
+    "browser_navigation": 4,
+    "phone_ui_fixtures": 3
+  },
+  "selected_phone_provider": "미정 — 1순위 기관 전화망(ARS·SIP), 2순위 통신사·음성발신 사업자",
+  "selection_basis": "NHN Cloud 기반 · 전화 회선 미정(후보 순서 확정)",
+  "supported_phone_adapter_implemented": false,
+  "legacy_adapter": "Twilio: 기술 검증 전용, 현재 미선택",
+  "selected_ai_provider": "미정 · 현재 로컬 Ollama",
+  "active_phone_provider": null,
+  "cloud_ai_connected": false,
+  "cloud_ai_adapter_implemented": false,
+  "real_call_count": 0,
+  "decision_id": "evac-provider-20261016",
+  "previous_release_tests": {
+    "workflow": 30,
+    "integrations": 21,
+    "workspace": 9,
+    "provider_selection": 10,
+    "satellite": 41,
+    "dashboard": 12,
+    "assistant": 12,
+    "server_total": 135,
+    "source": "evidence/v36-tests.xml testcase 수",
+    "browser": {
+      "browser_assistant_v36": 8,
+      "browser_dashboard_v35": 15,
+      "browser_phone_states": 3,
+      "browser_provider_selection": 6,
+      "browser_satellite_v33": 8,
+      "browser_supported_provider": 5,
+      "browser_training_workspace": 19,
+      "browser_workspace": 13,
+      "browser_workspace_navigation": 4,
+      "browser_workspace_v32": 13
+    },
+    "browser_note": "모든 화면 검사는 운영 DB 사본을 쓰는 별도 서버(127.0.0.1:8127)에서 실행. browser_training_workspace는 첫 실행에서 일시중지 대화상자 대기 시간 초과로 1회 실패한 뒤 재실행 2회 연속 통과(모의 발신 처리 속도와 경합하는 기존 타이밍 문제)."
+  },
+  "satellite_reference": {
+    "provider": "NASA FIRMS",
+    "products": [
+      "VIIRS_NOAA20_NRT",
+      "VIIRS_NOAA21_NRT",
+      "VIIRS_SNPP_NRT",
+      "MODIS_NRT"
+    ],
+    "endpoint": "GET /api/satellite-hotspots",
+    "reference_only": true,
+    "usable_for_dispatch": false,
+    "live_state": "OK_WITH_DETECTIONS",
+    "live_count": 70,
+    "live_newest_acquired_at_kst": "2026-10-15T14:12:00+09:00",
+    "live_verified_at": "2026-10-15T19:08:34.748812+00:00",
+    "gk2a_fire_detection": {
+      "state": "OK_WITH_DETECTIONS",
+      "count": 1,
+      "newest_acquired_at_kst": "2026-10-16T04:00:00+09:00",
+      "fire_cells_total": 6,
+      "excluded_outside_rok": 5,
+      "fetched_at_kst": "2026-10-16T04:08:31.057619+09:00"
+    },
+    "fire_risk": {
+      "state": "OK",
+      "base_time_kst": "2026-10-15T09:00:00+09:00",
+      "valid_cells": 12965,
+      "distribution": {
+        "p50": 83.0,
+        "p90": 94.0,
+        "max": 98.0
+      },
+      "caption": "상대값 · 등급 기준 미정 · 사전 점검 참고(발신 아님)",
+      "usable_for_dispatch": false,
+      "top_regions_by_p90": [
+        [
+          "경북",
+          97.0
+        ],
+        [
+          "울산",
+          95.0
+        ],
+        [
+          "대전",
+          95.0
+        ],
+        [
+          "전북",
+          94.0
+        ],
+        [
+          "부산",
+          94.0
+        ]
+      ]
+    }
+  },
+  "provider_plan_revision": "3.3",
+  "provider_plan_status": "NHN_BASED_LINE_PENDING",
+  "selected_csp": "NHN_CLOUD (신청 접수 179 · 승인 대기)",
+  "sms_adapter_implemented": false,
+  "decision_sequence": [
+    "11월 중: 조건 ①~⑥ 확인으로 전화 회선 후보 결정",
+    "회선 후보 결정 후: 동의된 본인 번호로 시험 모드 실통화(회선 어댑터 구현·서명·중지·UNKNOWN 복구 검증 포함)",
+    "12월 초: 시험 결과로 조건 ⑦ 판정",
+    "판정 결과: ⑦ 미충족 시 실제 발신 미개방 · 충족 시에도 기관 승인 범위 안에서만 개방"
+  ],
+  "superseded_decisions": [
+    {
+      "decision_id": "evac-provider-20261012",
+      "title": "Naver Cloud 우선 선정 · 지원 승인·연동 규격 확인 대기",
+      "superseded_on": "2026-10-16"
+    }
+  ],
+  "first_load_timing": {
+    "before_seconds": 14.68,
+    "after_seconds": 1.55,
+    "all_loaded_after_seconds": 3.2
+  },
+  "entry_points": {
+    "/": "산불 대피 상황판",
+    "/workspace": "AI 도우미 작업공간"
+  },
+  "default_campaign": "cmp_7671e578afec3e7c (data/dashboard.json, EVAC_DEFAULT_CAMPAIGN 우선)",
+  "assistant": {
+    "label": "AI 초안·추천 — 담당자 확인 필요",
+    "model": "qwen3:4b",
+    "timeout_seconds": 60,
+    "daily_cap": 60,
+    "state_change": false,
+    "latency": "evidence/v36-assistant-latency.json"
+  },
+  "intent_eval": {
+    "n": 24,
+    "ai_correct": 22,
+    "rule_correct": 16,
+    "ai_accuracy": 0.917,
+    "rule_accuracy": 0.667,
+    "disagreements": 9,
+    "disagreement_flag_catches_ai_errors": 2,
+    "ai_seconds_avg": 1.05
+  },
+  "assistant_latency_ui_seconds": {
+    "briefing": 4.2,
+    "briefing_source": "AI",
+    "priority": 6.4,
+    "priority_source": "AI",
+    "draft": 4.3,
+    "draft_source": "AI",
+    "intent": 2.4
+  }
+}

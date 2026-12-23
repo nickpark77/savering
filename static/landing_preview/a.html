@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세이브링 SaveRing</title>
+<meta name="description" content="AI 기반 산불 고령 주민 대피 확인 서비스">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="a.css">
+<script src="a.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/dashboard" aria-label="세이브링 대시보드로 이동">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8.5c0 6.8-5 11.2-11 13.5C10 26.7 5 22.3 5 15.5V7Z" fill="#163A63" stroke="#E3B04B" stroke-width="1.6"/><path d="m11 16 3.6 3.6L21.5 12" fill="none" stroke="#F3F5F8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="brand-name">세이브링</span><span class="brand-en">SaveRing</span>
+  </a>
+  <a class="topbar-link" href="/dashboard">대시보드</a>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <figure class="map" aria-hidden="true">
+    <svg id="map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="g-burn" cx="1" cy="0" r="1">
+          <stop offset="0" stop-color="#5A1E12" stop-opacity=".85"/>
+          <stop offset=".6" stop-color="#3A1A1A" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#2A1820" stop-opacity=".25"/>
+        </radialGradient>
+        <filter id="f-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+        <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter>
+      </defs>
+
+      <g class="terrain">
+        <path class="contour" d="M560 140c120-40 220 10 330-20s200-90 330-60 190 40 260 20"/>
+        <path class="contour" d="M600 210c110-30 210 20 320-10s210-80 320-50 160 50 240 30"/>
+        <path class="contour" d="M520 300c140-20 240 30 360 0s230-70 330-40 170 60 270 40"/>
+        <path class="contour" d="M600 420c120 0 230 40 340 10s220-60 320-30 130 40 220 30"/>
+        <path class="contour" d="M640 540c110 10 210 40 320 20s200-40 300-20 130 30 220 20"/>
+        <path class="contour" d="M560 660c140 0 260 30 380 10s220-30 320-10 120 20 220 20"/>
+        <path class="contour faint" d="M700 820c120-10 240 20 360 0s200-20 300-10"/>
+        <path class="ridge" d="M760 230l70-80 50 40 80-110 60 70 70-60 90 100 60-50 80 70 90-120 130 150"/>
+        <path class="ridge faint" d="M840 300l60-50 60 30 70-70 70 50 80-40 70 60 90-70 100 80"/>
+        <path class="river" d="M1440 520c-80 20-140 70-200 80s-120-30-190 0-110 110-180 140-150 0-220 40-140 100-200 120"/>
+        <path class="road" d="M640 790C720 760 780 720 860 690s120-80 190-120 130-90 190-170 90-110 110-140"/>
+        <path class="road" d="M1050 570c40 40 80 80 130 110s60 60 60 80"/>
+        <path class="road" d="M860 690c10-40 0-70-40-90"/>
+        <path class="road" d="M1240 400c-40 0-70 0-100 10"/>
+      </g>
+
+      <g id="fire" class="fire">
+        <path class="burn" d="M1040-140 1120-60 1170-70 1230 0 1290 10 1340 70 1400 90 1450 150 1520 170 1610 250 1760 250 1760-240 1040-240Z"/>
+        <path id="fire-glow" class="fire-glow" filter="url(#f-glow)" d="M1040-140 1120-60 1170-70 1230 0 1290 10 1340 70 1400 90 1450 150 1520 170 1610 250"/>
+        <path class="fire-line" filter="url(#f-soft)" d="M1040-140 1120-60 1170-70 1230 0 1290 10 1340 70 1400 90 1450 150 1520 170 1610 250"/>
+        <path class="fire-core" d="M1040-140 1120-60 1170-70 1230 0 1290 10 1340 70 1400 90 1450 150 1520 170 1610 250"/>
+      </g>
+
+      <g class="shelter" transform="translate(640 790)">
+        <circle r="26" class="shelter-ring"/>
+        <path d="M0-15 12-10v8c0 7-6 11-12 14-6-3-12-7-12-14v-8Z" class="shelter-icon"/>
+        <text x="38" y="6" class="shelter-label">대피소</text>
+      </g>
+
+      <g id="houses"></g>
+    </svg>
+  </figure>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">AI 기반 산불 고령 주민 대피 확인 서비스</p>
+      <h1 id="hero-title">마지막 한 분이 도착할 때까지<br>명단을 닫지 않습니다</h1>
+      <p class="lead">산불이 다가오면 AI가 대상 주민에게 전화를 걸어 대피를 시작했는지, 도움이 필요한지 묻습니다. 대답이 없거나 도움을 요청하면 미리 등록한 조력자에게 넘깁니다.</p>
+      <p class="rule"><span>전화 응답</span><span class="neq" aria-label="은">≠</span><span>도착</span><em>안전한 곳 도착이 확인되어야 명단에서 빠집니다.</em></p>
+      <div class="actions">
+        <a class="btn-primary" href="/dashboard">시작하기</a>
+        <a class="link-secondary" href="#how">서비스 소개 보기</a>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="시연 애니메이션 범례와 집계">
+      <div class="panel-head">
+        <span class="demo-tag">시연 애니메이션 · 실제 데이터 아님</span>
+        <button type="button" id="toggle" class="toggle" aria-pressed="false">일시정지</button>
+      </div>
+      <ul class="legend">
+        <li><span class="sw sw-call" aria-hidden="true"></span>전화 거는 중</li>
+        <li><span class="sw sw-ok" aria-hidden="true"></span>대피 시작 응답</li>
+        <li><span class="sw sw-help" aria-hidden="true"></span>조력자 인계</li>
+        <li><span class="sw sw-done" aria-hidden="true"></span>도착 확인</li>
+      </ul>
+      <dl class="counters">
+        <div><dt>응답</dt><dd id="c-ok">0</dd></div>
+        <div><dt>인계</dt><dd id="c-help">0</dd></div>
+        <div><dt>도착</dt><dd id="c-done">0</dd></div>
+      </dl>
+      <p class="ticker" id="ticker">대상 주민 20명 · 전화 준비 중</p>
+    </aside>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="how-inner">
+    <div class="how-intro">
+      <p class="section-kicker">왜 필요한가</p>
+      <h2 id="how-title">대피는 전화 한 통으로 끝나지 않습니다</h2>
+      <p class="fact">2025년 봄 영남 산불 대피 과정에서 31명이 숨졌습니다. 사망자 30명 집계 시점에 그중 28명(93.3%)이 60대 이상이었습니다.<span class="src">출처: 행정안전부·서울신문(2025)</span></p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-no">01</span>
+        <svg class="step-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 7h5l2 7-3.5 2.5a17 17 0 0 0 8 8L27 21l7 2v5c0 2-2 4-4 4C19 32 8 21 8 11c0-2 2-4 4-4Z"/><path class="ic-wave" d="M25 6a10 10 0 0 1 9 9M25 11a5 5 0 0 1 4 4"/></svg>
+        <h3>전화</h3>
+        <p>지자체 담당자가 승인한 대상 주민에게 AI가 음성전화를 걸어, 대피를 시작했는지와 도움이 필요한지 묻습니다.</p>
+      </li>
+      <li class="step">
+        <span class="step-no">02</span>
+        <svg class="step-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="12" cy="12" r="5"/><circle cx="28" cy="12" r="5"/><path d="M4 32c0-6 4-10 8-10s8 4 8 10M20 32c0-6 4-10 8-10s8 4 8 10"/><path class="ic-wave" d="M15 5h10m-3-3 3 3-3 3"/></svg>
+        <h3>인계</h3>
+        <p>대답이 없거나 도움을 요청한 주민은 미리 등록해 둔 조력자에게 바로 넘깁니다.</p>
+      </li>
+      <li class="step">
+        <span class="step-no">03</span>
+        <svg class="step-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 33 9v10c0 8-6 13-13 17C13 32 7 27 7 19V9Z"/><path class="ic-wave" d="m14 20 4.5 4.5L27 15"/></svg>
+        <h3>도착 확인</h3>
+        <p>현장 담당자가 안전한 곳 도착을 확인할 때까지 명단에 남깁니다. 전화에 응답했다고 확인이 끝나지 않습니다.</p>
+      </li>
+    </ol>
+
+    <div class="how-foot">
+      <p class="notice">현재는 합성 훈련 자료로 운영하며, 실제 주민에게 전화를 걸지 않습니다.</p>
+      <a class="btn-primary btn-dark" href="/dashboard">시작하기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>세이브링 SaveRing</span>
+  <span>AI 기반 산불 고령 주민 대피 확인 서비스</span>
+</footer>
+</body>
+</html>
